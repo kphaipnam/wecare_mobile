@@ -20,6 +20,7 @@ class ApiClient extends GetConnect implements GetxService {
   void onInit(){
     super.onInit();
   }
+
   void updateToken(String newToken) {
     token = newToken;
     _mainHeaders['Authorization'] = 'Bearer $token';
@@ -33,6 +34,7 @@ class ApiClient extends GetConnect implements GetxService {
     DateTime expiryDate = DateTime.parse(expiryString);
     return DateTime.now().isAfter(expiryDate);
   }
+
   Future<Response> getData(String uri) async{
     print('get: ${isTokenExpired()}');
     if (isTokenExpired()) {
@@ -49,6 +51,7 @@ class ApiClient extends GetConnect implements GetxService {
       return  Response(statusCode: 1, statusText: e.toString());
     }
   }
+
   Future<Response> postData(String uri, data, {bool skipTokenCheck = false}) async{
     if (!skipTokenCheck && isTokenExpired()) {
       Get.snackbar('Session expired', 'Please log in again.',snackPosition: SnackPosition.BOTTOM,margin: EdgeInsets.all(12));
@@ -62,6 +65,7 @@ class ApiClient extends GetConnect implements GetxService {
       return Response(statusCode: 1, statusText: e.toString());
     }
   }
+
   Future<Response> putData(String uri, data, {bool skipTokenCheck = false}) async {
     if (!skipTokenCheck && isTokenExpired()) {
       Get.snackbar('Session expired', 'Please log in again.',snackPosition: SnackPosition.BOTTOM,margin: EdgeInsets.all(12));
