@@ -8,6 +8,7 @@
 .buildlog/
 .history
 .svn/
+.evn
 migrate_working_dir/
 
 # IntelliJ related
