@@ -11,28 +11,25 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
-    return Container( child: Row(
+    return Scaffold( body:  Container( decoration: BoxDecoration(
+      color: Colors.white
+    ), child: Column(
       children: [
-        Column(
+        Row(
           children: [
-            Image.asset('assets/images/Ava.jpg'),
+            // DecorationImage(image: AssetImage('assets/images/Ava.jpg'))
+            // Image.asset('assets/images/Ava.jpg'),
           ],
         ),
         Text(""),
         Text(""),
-        TextFormField(
-
-        ),
-        TextFormField(
-
-        ),
-        Row(
+        Column(
           children: [
             Text(''),
-            Icon(Icons.account_circle_sharp)
+            Image.asset('assets/icons/Group 36263.svg')
           ],
         )
       ],
-    ));
+    )));
   }
 }

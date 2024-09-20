@@ -1,6 +1,7 @@
 import 'package:exe201/providers/navigation_provider.dart';
 import 'package:exe201/screens/bottom_navigation_bar.dart';
 import 'package:exe201/screens/home_screen.dart';
+import 'package:exe201/screens/login_screen.dart';
 import 'package:exe201/utils/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -36,7 +37,7 @@ class _MyAppState extends State<MyApp> {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: BottomNavigation()
+      home: LoginScreen()
     );
   }
 }
