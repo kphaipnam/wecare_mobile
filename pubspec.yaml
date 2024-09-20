@@ -41,6 +41,8 @@ dependencies:
   gap: ^3.0.1
   dart_jsonwebtoken: ^2.14.0
   shimmer: ^3.0.0
+  dependencies:
+  flutter_svg: ^2.0.10+1
 
 
 
