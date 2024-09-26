@@ -1,15 +1,29 @@
+import 'package:exe201/providers/user_provider.dart';
+import 'package:exe201/screens/login_screen.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:provider/provider.dart';
 
-class WellcomeScreen extends StatefulWidget {
-  const WellcomeScreen({super.key});
+class WelcomeScreen extends StatefulWidget {
+  const WelcomeScreen({super.key});
 
   @override
-  State<WellcomeScreen> createState() => _WellcomeScreenState();
+  State<WelcomeScreen> createState() => _WelcomeScreenState();
 }
 
-class _WellcomeScreenState extends State<WellcomeScreen> {
+class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
+  void initState(){
+    super.initState();
+
+  }
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    return  Scaffold(
+        backgroundColor: Colors.white,
+        body: InkWell( onTap: () => userProvider.showWelcomeModal(context), child:Column( mainAxisAlignment:MainAxisAlignment.center, children: [
+          Center(child: Text("Test")),
+        ])));
   }
 }

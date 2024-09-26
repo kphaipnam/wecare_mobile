@@ -41,6 +41,8 @@ dependencies:
   gap: ^3.0.1
   dart_jsonwebtoken: ^2.14.0
   shimmer: ^3.0.0
+  flutter_svg: ^1.0.3
+
 
 
 
@@ -51,6 +53,7 @@ dependencies:
   cupertino_icons: ^1.0.6
   flutter_gemini: ^2.0.5
   flutter_dotenv: ^5.1.0
+  font_awesome_flutter: ^10.7.0
 
 dev_dependencies:
   flutter_test:
@@ -80,9 +83,9 @@ flutter:
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
   assets:
-    - assets/.env
     - assets/images/
     - assets/icons/
+    - assets/.env
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/assets-and-images/#from-packages
 

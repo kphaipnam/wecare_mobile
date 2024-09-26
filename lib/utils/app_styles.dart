@@ -1,23 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-Color primary = const Color(0xFF526D82);
+Color primary = const Color(0xFF2DB515);
 
 
 class Styles {
   static Color primaryColor = primary;
-  static Color bgColor = const Color(0xFFF9F9F9);
-  static Color textColor = const Color(0xFF526D82);
-  static Color text2Color = const Color(0xffff4d01);
-  static Color cardColor = const Color(0xFFFFFFFF);
+  static Color bgColor = const Color(0xFFFFFFFF);
+  static Color textColor = const Color(0xFF000000);
+  static Color text2Color = const Color(0xffFF8718);
+  static Color text3Color = const Color(0xff2DB515);
+  static Color cardColor = const Color(0xFFf4f4f4);
   static Color buttonColor = const Color(0xFFffa600);
   static TextStyle heading = GoogleFonts.robotoSlab(
-    textStyle:TextStyle(fontSize: 35, color: textColor, fontWeight: FontWeight.bold),);
+    textStyle:TextStyle(fontSize: 36, color: text2Color, fontWeight: FontWeight.bold),);
   static TextStyle heading1 = GoogleFonts.robotoSlab(textStyle:TextStyle(
-      fontSize: 22, color: textColor, fontWeight: FontWeight.bold),);
+      fontSize: 36, fontWeight: FontWeight.bold),);
   static TextStyle heading2 = GoogleFonts.robotoSlab( textStyle:TextStyle(
-      fontSize: 19, color: Colors.grey.shade600, fontWeight: FontWeight.w500));
-  static TextStyle heading3 = GoogleFonts.robotoSlab(textStyle:TextStyle(
-      fontSize: 15, color: Colors.grey.shade600, fontWeight: FontWeight.w500),);
+      fontSize: 24, color: Colors.black, fontWeight: FontWeight.w500));
+  static TextStyle heading3 = GoogleFonts.robotoSlab( textStyle:TextStyle(
+      fontSize: 19, color: Colors.black, fontWeight: FontWeight.w500));
+  static TextStyle heading4 = GoogleFonts.robotoSlab(textStyle:TextStyle(
+      fontSize: 15, color: Colors.grey, fontWeight: FontWeight.normal),);
+  static TextStyle normal = GoogleFonts.robotoSlab(textStyle:TextStyle(
+      fontSize: 12, color: Colors.grey, fontWeight: FontWeight.w500),);
+  static TextStyle normal2 = GoogleFonts.robotoSlab(textStyle:TextStyle(
+      fontSize: 12, color: Colors.grey),);
   static TextStyle notification = GoogleFonts.robotoSlab(textStyle:TextStyle(
       fontSize: 22, color: Colors.white, fontWeight: FontWeight.bold),);
   static DecorationImage imageDefault = DecorationImage(
