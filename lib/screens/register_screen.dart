@@ -102,7 +102,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 builder: (context, value, child) {
                   return LinearProgressIndicator(
                     // backgroundColor: Styles.text2Color,
-                    borderRadius: BorderRadius.all(Radius.circsular(20)),
+                    borderRadius: BorderRadius.all(Radius.circular(20)),
                     valueColor:
                         AlwaysStoppedAnimation<Color>(Styles.text3Color),
                     value: value,
