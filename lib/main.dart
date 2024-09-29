@@ -1,9 +1,12 @@
+import 'package:exe201/providers/login_provider.dart';
 import 'package:exe201/providers/navigation_provider.dart';
+import 'package:exe201/providers/register_provider.dart';
 import 'package:exe201/providers/user_provider.dart';
 import 'package:exe201/screens/bottom_navigation_bar.dart';
 import 'package:exe201/screens/home_screen.dart';
 import 'package:exe201/screens/login_screen.dart';
 import 'package:exe201/screens/register_screen.dart';
+import 'package:exe201/screens/survey_screen.dart';
 import 'package:exe201/screens/welcome_screen.dart';
 import 'package:exe201/utils/app_constants.dart';
 import 'package:flutter/cupertino.dart';
@@ -20,6 +23,8 @@ Future<void> main() async {
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (_) => NavigationProvider()),
     ChangeNotifierProvider(create: (_) => UserProvider()),
+    ChangeNotifierProvider(create: (_) => RegisterProvider()),
+    ChangeNotifierProvider(create: (_) => LoginProvider()),
   ], child: MyApp()));
 }
 
@@ -33,15 +38,18 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-    final userProvider = Provider.of<UserProvider>(context);
-    userProvider.setTokenDefault();
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      userProvider.setTokenDefault();
+    });
     return GetMaterialApp(
-        initialRoute: userProvider.token == null || userProvider.isTokenExpired() ? '/' : '/home',
+        initialRoute: userProvider.token == null || userProvider.isTokenExpired() ? '/' : '/navigation',
         getPages: [
           GetPage(name: '/', page: () => WelcomeScreen()),
-          GetPage(name: '/home', page: () => BottomNavigation()),
+          GetPage(name: '/navigation', page: () => BottomNavigation()),
           GetPage(name: '/login', page: () => LoginScreen()),
           GetPage(name: '/register', page: () => RegisterScreen()),
+          GetPage(name: '/survey', page: () => SurveyScreen()),
         ],
         title: AppConstants.APP_NAME,
         theme: ThemeData(

@@ -14,16 +14,40 @@ class WelcomeScreen extends StatefulWidget {
 
 class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
-  void initState(){
+  void initState() {
     super.initState();
-
   }
+
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
-    return  Scaffold(
+    return Scaffold(
         backgroundColor: Colors.white,
-        body: InkWell( onTap: () => userProvider.showWelcomeModal(context), child:Column( mainAxisAlignment:MainAxisAlignment.center, children: [
-          Center(child: Text("Test")),
-        ])));
+        body: GestureDetector(
+            onTap: () => userProvider.showWelcomeModal(context),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Image.asset('assets/images/Group 36251.jpg'),
+                    Image.asset('assets/images/Group 36308.jpg'),
+                    Image.asset('assets/images/Group 36251.jpg'),
+                    Image.asset('assets/images/Group 36308.jpg'),
+                  ],
+                ),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Image.asset('assets/images/Group 36308.jpg'),
+                    Image.asset('assets/images/Group 36307.jpg'),
+                    Image.asset('assets/images/Group 36308.jpg'),
+
+                    Image.asset('assets/images/Group 36307.jpg'),
+
+                  ],
+                )
+              ],
+            )));
   }
 }

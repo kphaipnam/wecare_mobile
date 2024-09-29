@@ -8,8 +8,10 @@ import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:top_snackbar_flutter/custom_snack_bar.dart';
 
 import '../utils/app_styles.dart';
+import 'custom_snackbar.dart';
 
 class WelcomeWidget extends StatelessWidget {
   const WelcomeWidget({super.key});
@@ -65,10 +67,10 @@ class WelcomeWidget extends StatelessWidget {
                           color: Styles.cardColor),
                       child: IconButton(
                         onPressed: () {
-                          Get.snackbar(
-                              "Ohhh!", "We are trying to develop this function",
-                              snackPosition: SnackPosition.TOP,
-                              margin: EdgeInsets.only(top: 20));
+                          showCustomTopSnackbar(
+                              title: 'Wecare báo cáo!',
+                              content:
+                                  'Tính năng hiện đang phát triển và vẫn chưa ra mắt');
                         },
                         icon: SvgPicture.asset("assets/icons/logo_facebook.svg",
                             width: size.width * 0.12),
@@ -81,11 +83,10 @@ class WelcomeWidget extends StatelessWidget {
                           color: Styles.cardColor),
                       child: IconButton(
                         onPressed: () {
-                          Get.snackbar(
-                              "Ohhh!", "We are trying to develop this function",
-                              snackPosition: SnackPosition.TOP,
-                              margin: EdgeInsets.only(
-                                  top: 20, left: 10, right: 10));
+                          showCustomTopSnackbar(
+                              title: 'Wecare báo cáo!',
+                              content:
+                                  'Tính năng hiện đang phát triển và vẫn chưa ra mắt');
                         },
                         icon: SvgPicture.asset("assets/icons/logo_google.svg",
                             width: size.width * 0.12),
@@ -124,7 +125,8 @@ class WelcomeWidget extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("Bạn đã có tài khoản?", style: Styles.heading3),
+                      Text("Bạn đã có tài khoản?",
+                          style: Styles.normal2.copyWith(fontSize: 14)),
                       TextButton(
                           onPressed: () => Get.offNamed('/login'),
                           child: Text(

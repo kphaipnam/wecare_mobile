@@ -81,6 +81,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     final size = AppLayout.getSize(context);
+    final usableSize = AppLayout.getUsableHeight(context);
     return Scaffold(
       backgroundColor: Colors.white,
       body: Padding(
@@ -101,6 +102,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 builder: (context, value, child) {
                   return LinearProgressIndicator(
                     // backgroundColor: Styles.text2Color,
+                    borderRadius: BorderRadius.all(Radius.circsular(20)),
                     valueColor:
                         AlwaysStoppedAnimation<Color>(Styles.text3Color),
                     value: value,
@@ -108,7 +110,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 },
               ),
 
-              Gap(size.height * 0.02),
+              usableSize< 700
+                  ? Gap(size.height * 0.005)
+                  : Gap(size.height * 0.02),
               Divider(
                 height: 2,
                 color: Colors.grey,
@@ -152,7 +156,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         return null;
                       },
                     ),
-                    Gap(size.height * 0.02),
+                    usableSize< 700
+                        ? Gap(size.height * 0.005)
+                        : Gap(size.height * 0.05),
                     TextFormField(
                         controller: _phoneController,
                         autofocus: true,
@@ -169,7 +175,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         validator: (value) {
                           return _validatePhone(value ?? '');
                         }),
-                    Gap(size.height * 0.02),
+                    usableSize< 700
+                        ? Gap(size.height * 0.005)
+                        : Gap(size.height * 0.05),
                     TextFormField(
                       controller: _passwordController,
                       obscureText: true,
@@ -184,7 +192,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             borderSide:
                                 BorderSide(color: Styles.text3Color, width: 3)),
                       ),
-                      validator: (value) { return _validatePassword(value ?? '');
+                      validator: (value) {
+                        return _validatePassword(value ?? '');
                       },
                     ),
                   ])),
@@ -192,7 +201,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
               Spacer(flex: 1),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 TextButton(
-                  onPressed: () {Get.offNamed('/login');},
+                  onPressed: () {
+                    Get.offNamed('/login');
+                  },
                   child: Text(
                     "Đăng nhập",
                     style: Styles.heading2,
@@ -217,7 +228,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TextButton(
-                    onPressed: () { Get.offNamed('/');},
+                    onPressed: () {
+                      Get.offNamed('/');
+                    },
                     child:
                         Text('Đổi phương thức đăng ký', style: Styles.heading4),
                   ),

@@ -94,17 +94,27 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-  # fonts:
-  #   - family: Schyler
-  #     fonts:
-  #       - asset: fonts/Schyler-Regular.ttf
-  #       - asset: fonts/Schyler-Italic.ttf
-  #         style: italic
-  #   - family: Trajan Pro
-  #     fonts:
-  #       - asset: fonts/TrajanPro.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
-  #
+fonts:
+  - family: SVN_Visby
+    fonts:
+      - asset: fonts/SVN_Visby/SVN-Visby CF Regular.otf
+      - asset: fonts/SVN_Visby/SVN-Visby CF Medium.otf
+        weight: 500
+      - asset: fonts/SVN_Visby/SVN-Visby CF Bold.otf
+        weight: 700
+      - asset: fonts/SVN_Visby/SVN-Visby CF DemiBold.otf
+        weight: 600
+      - asset: fonts/SVN_Visby/SVN-Visby CF ExtraBold.otf
+        weight: 800
+        style: italic
+  - family: HV Pinocchio
+    fonts:
+      - asset: fonts/HV Pinocchio/HV Pinocchio Regular.ttf
+      - asset: fonts/HV Pinocchio/HV Pinocchio Italic.ttf
+        style: italic
+      - asset: fonts/HV Pinocchio/HV Pinocchio Alternative.ttf
+      - asset: fonts/HV Pinocchio/HV Pinocchio Bold.ttf
+        weight: 700
+
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages

@@ -27,4 +27,12 @@ class AppLayout {
   static bool isSmallScreen(BuildContext context) => getScreenWidth(context) < 375;
   static bool isMediumScreen(BuildContext context) => getScreenWidth(context) >= 375 && getScreenWidth(context) < 600;
   static bool isLargeScreen(BuildContext context) => getScreenWidth(context) >= 600;
+  // Lấy kích thước vùng không bị che bởi bàn phím
+  static double getUsableHeight(BuildContext context) {
+    return getScreenHeight(context) - MediaQuery.of(context).viewInsets.bottom;
+
+  }  // Lấy kích thước vùng không bị che bởi hành động giảm chiều dài từ trên xuống ( giống kiểu chế độ thu gọn)
+  static double getUsableHeight2(BuildContext context) {
+    return getScreenHeight(context) - MediaQuery.of(context).viewInsets.top;
+  }
 }
