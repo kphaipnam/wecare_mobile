@@ -11,49 +11,43 @@ class Styles {
   static Color text3Color = const Color(0xff2DB515);
   static Color cardColor = const Color(0xFFf4f4f4);
   static Color buttonColor = const Color(0xFFffa600);
-  static TextStyle heading = TextStyle(
-    fontFamily: 'SVN_Visby',
+  static TextStyle heading = GoogleFonts.montserrat(
     fontSize: 36,
     color: text2Color,
     fontWeight: FontWeight.w900,
   );
 
-  static TextStyle heading1 = TextStyle(
-    fontFamily: 'SVN_Visby',
+  static TextStyle heading1 = GoogleFonts.montserrat(
+    color: Colors.black,
     fontSize: 36,
     fontWeight: FontWeight.w600,
   );
 
-  static TextStyle  heading2 = TextStyle(
-    fontFamily: 'SVN_Visby',
+  static TextStyle heading2 = GoogleFonts.montserrat(
     fontSize: 24,
     color: Colors.black,
     fontWeight: FontWeight.w500,
   );
 
-  static TextStyle heading3 = TextStyle(
-    fontFamily: 'SVN_Visby',
+  static TextStyle heading3 = GoogleFonts.montserrat(
     fontSize: 19,
     color: Colors.black,
     fontWeight: FontWeight.w500,
   );
 
-  static TextStyle heading4 = TextStyle(
-    fontFamily: 'SVN_Visby',
+  static TextStyle heading4 = GoogleFonts.montserrat(
     fontSize: 15,
     color: Colors.grey,
     fontWeight: FontWeight.normal,
   );
 
-  static TextStyle normal = TextStyle(
-    fontFamily: 'SVN_Visby',
+  static TextStyle normal = GoogleFonts.montserrat(
     fontSize: 12,
     color: Colors.grey,
     fontWeight: FontWeight.w500,
   );
 
-  static TextStyle normal2 = TextStyle(
-    fontFamily: 'SVN_Visby',
+  static TextStyle normal2 = GoogleFonts.montserrat(
     fontSize: 14,
     color: Colors.grey,
   );

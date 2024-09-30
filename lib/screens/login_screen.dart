@@ -24,6 +24,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final size = AppLayout.getSize(context);
     final usableSize =AppLayout.getUsableHeight(context);
+    final smallSize= AppLayout.isSmallScreen(context);
     return Scaffold(
       backgroundColor: Colors.white,
       body: Padding(
@@ -166,13 +167,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       Get.offNamed('/');
                     },
                     child: Text('Đổi phương thức đăng nhập',
-                        style: Styles.heading4),
+                        style:  smallSize ?Styles.heading4:Styles.heading4.copyWith(fontSize: 14) ),
                   ),
                   TextButton(
                     onPressed: () {
                       // Quên mật khẩu
                     },
-                    child: Text('Quên mật khẩu', style: Styles.heading4),
+                    child: Text('Quên mật khẩu', style: smallSize ?Styles.heading4:Styles.heading4.copyWith(fontSize: 14)),
                   ),
                 ],
               ),

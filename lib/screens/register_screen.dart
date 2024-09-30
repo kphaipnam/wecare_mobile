@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:provider/provider.dart';
+import '../providers/register_provider.dart';
 import '../utils/app_styles.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -15,71 +17,9 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _phoneController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  int _completedFields = 0;
-  final int _totalFields = 3;
-
-  void _onFieldChanged() {
-    setState(() {
-      _completedFields = 0;
-      if (_nameController.text.isNotEmpty) {
-        _completedFields++;
-      }
-      String? phoneError = _validatePhone(_phoneController.text);
-      if (phoneError == null && _phoneController.text.isNotEmpty) {
-        _completedFields++;
-      }
-      String? passwordError = _validatePassword(_passwordController.text);
-      if (passwordError == null && _passwordController.text.isNotEmpty) {
-        _completedFields++;
-      }
-    });
-  }
-
-  String? _validatePhone(String value) {
-    if (value.isEmpty) {
-      return 'Đừng quên nhập số điện thoai nữa!';
-    }
-    if (!RegExp(
-            r'^(?:\+84|0)(?:3[2-9]|5[6|8|9]|7[0-6-9]|8[1-5]|9[0-9])[0-9]{7}$')
-        .hasMatch(value)) {
-      return 'Hình như số điện thoại bị thiếu gì rồi!';
-    }
-    return null;
-  }
-
-  String? _validatePassword(String value) {
-    if (value.isEmpty) {
-      return 'Nhớ nhập mật khẩu nha!';
-    }
-    if (!RegExp(
-            r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$')
-        .hasMatch(value)) {
-      return 'Mật khẩu phải giống như thế này:\n'
-          '- Độ dài tối thiểu: Ít nhất 8 ký tự.\n'
-          '- Ít nhất một ký tự chữ hoa, chữ thường và chữ số.\n';
-    }
-    return null;
-  }
-
-  void initState() {
-    super.initState();
-    _nameController.addListener(() => _onFieldChanged());
-    _phoneController.addListener(() => _onFieldChanged());
-    _passwordController.addListener(() => _onFieldChanged());
-  }
-
-  void dispose() {
-    _nameController.dispose();
-    _phoneController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
+    final registerProvider = Provider.of<RegisterProvider>(context);
     final size = AppLayout.getSize(context);
     final usableSize = AppLayout.getUsableHeight(context);
     return Scaffold(
@@ -97,7 +37,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
               TweenAnimationBuilder<double>(
                 tween: Tween<double>(
-                    begin: 0, end: _completedFields / _totalFields),
+                    begin: 0, end: registerProvider.completedFields / registerProvider.totalFields),
                 duration: Duration(milliseconds: 500),
                 builder: (context, value, child) {
                   return LinearProgressIndicator(
@@ -137,7 +77,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   key: _formKey,
                   child: Column(children: [
                     TextFormField(
-                      controller: _nameController,
+                      controller: registerProvider.nameController,
                       autofocus: true,
                       decoration: InputDecoration(
                         labelText: 'Họ và tên',
@@ -160,7 +100,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ? Gap(size.height * 0.005)
                         : Gap(size.height * 0.05),
                     TextFormField(
-                        controller: _phoneController,
+                        controller: registerProvider.phoneController,
                         autofocus: true,
                         decoration: InputDecoration(
                           labelText: 'Số điện thoại',
@@ -173,13 +113,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   color: Styles.text3Color, width: 3)),
                         ),
                         validator: (value) {
-                          return _validatePhone(value ?? '');
+                          return registerProvider.validatePhone(value ?? '');
                         }),
                     usableSize< 700
                         ? Gap(size.height * 0.005)
                         : Gap(size.height * 0.05),
                     TextFormField(
-                      controller: _passwordController,
+                      controller: registerProvider.passwordController,
                       obscureText: true,
                       autofocus: true,
                       decoration: InputDecoration(
@@ -193,7 +133,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 BorderSide(color: Styles.text3Color, width: 3)),
                       ),
                       validator: (value) {
-                        return _validatePassword(value ?? '');
+                        return registerProvider.validatePassword(value ?? '');
                       },
                     ),
                   ])),
@@ -214,6 +154,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       if (_formKey.currentState!.validate()) {
                         Get.snackbar("...", "....",
                             snackPosition: SnackPosition.TOP);
+                        Get.toNamed('/survey');
                       }
                     },
                     borderRadius: BorderRadius.only(

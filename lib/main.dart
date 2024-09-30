@@ -1,6 +1,7 @@
 import 'package:exe201/providers/login_provider.dart';
 import 'package:exe201/providers/navigation_provider.dart';
 import 'package:exe201/providers/register_provider.dart';
+import 'package:exe201/providers/survey_provider.dart';
 import 'package:exe201/providers/user_provider.dart';
 import 'package:exe201/screens/bottom_navigation_bar.dart';
 import 'package:exe201/screens/home_screen.dart';
@@ -25,6 +26,7 @@ Future<void> main() async {
     ChangeNotifierProvider(create: (_) => UserProvider()),
     ChangeNotifierProvider(create: (_) => RegisterProvider()),
     ChangeNotifierProvider(create: (_) => LoginProvider()),
+    ChangeNotifierProvider(create: (_) => SurveyProvider()),
   ], child: MyApp()));
 }
 

@@ -12,17 +12,17 @@ void showCustomTopSnackbar({
     content,
     snackPosition: SnackPosition.TOP,
     margin: const EdgeInsets.only(top: 20, left: 10, right: 10),
-    backgroundColor: Styles.bgColor, // Tùy chỉnh màu nền
-    colorText: Styles.textColor, // Tùy chỉnh màu chữ
+    backgroundColor: Styles.cardColor,
+    colorText: Styles.textColor,
     borderRadius: 10,
-    duration: Duration(seconds: 3),
+    duration: Duration(seconds: 2),
     shouldIconPulse: true,
     icon: Container(
-      margin: EdgeInsets.only(left: 8, right: 8), // Chỉnh margin cho icon
+      margin: EdgeInsets.only(left: 8, right: 8),
       child: Image.asset(
         'assets/images/wecare_512.png',
-        width: 50,
-        height: 50,
+        width: 70,
+        height: 70,
       ),
     ),
   );
