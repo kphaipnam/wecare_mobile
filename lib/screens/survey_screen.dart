@@ -7,7 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
 import '../utils/app_styles.dart';
-import '../widgets/custom_snackbar.dart';
+import '../widgets/others/custom_snackbar.dart';
 
 class SurveyScreen extends StatefulWidget {
   const SurveyScreen({super.key});

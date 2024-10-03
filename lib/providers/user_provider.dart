@@ -1,5 +1,5 @@
 import 'package:exe201/screens/welcome_screen.dart';
-import 'package:exe201/widgets/welcome_widget.dart';
+import 'package:exe201/widgets/welcome_widgets/welcome_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';

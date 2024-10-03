@@ -74,7 +74,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
                       'assets/icons/home_bold.png',
                       height: usableSizeHeight * 0.03,
                     ),
-                    label: 'Home',
+                    label: 'Trang chủ',
                   ),
                   BottomNavigationBarItem(
                     icon: Image.asset(
@@ -85,7 +85,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
                       'assets/icons/desk_bold.png',
                       height: usableSizeHeight * 0.03,
                     ),
-                    label: 'Home',
+                    label: 'Hồ sơ sức khỏe',
                   ),
                   BottomNavigationBarItem(
                     icon: Image.asset(
@@ -96,7 +96,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
                       'assets/icons/cart_bold.png',
                       height: usableSizeHeight * 0.03,
                     ),
-                    label: 'Home',
+                    label: 'Mua sắm',
                   ),
                   BottomNavigationBarItem(
                     icon: Image.asset(
@@ -107,7 +107,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
                       'assets/icons/profile_bold.png',
                       height: usableSizeHeight * 0.03,
                     ),
-                    label: 'Home',
+                    label: 'Hồ sơ',
                   ),
                 ],
               ),

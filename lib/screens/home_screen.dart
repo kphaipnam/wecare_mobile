@@ -1,12 +1,16 @@
 import 'package:exe201/utils/app_layouts.dart';
-import 'package:exe201/widgets/custom_snackbar.dart';
+import 'package:exe201/widgets/others/custom_snackbar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 
 import '../utils/app_styles.dart';
+import '../widgets/home_widgets/custom_appbar_widget.dart';
+import '../widgets/home_widgets/item_card_widget.dart';
+import '../widgets/home_widgets/popular_menu_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -25,32 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         toolbarHeight: usableHeight * 0.08,
         backgroundColor: Colors.white,
-        title: Container(
-          margin: EdgeInsets.only(bottom: 10, left: 10, right: 10, top: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Image.asset('assets/images/wecare_512.png', height: 74),
-                ],
-              ),
-              Row(
-                children: [
-                  IconButton(
-                    icon: SvgPicture.asset('assets/icons/Bell_pin_fill.svg'),
-                    onPressed: () {},
-                  ),
-                  CircleAvatar(
-                    backgroundImage: AssetImage('assets/icons/profile.png'),
-                    backgroundColor: Colors.transparent,
-                    foregroundColor: Colors.grey,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
+        title: CustomAppBar(),
       ),
       body: Container(
         decoration: BoxDecoration(color: Styles.bgColor),
@@ -64,10 +43,21 @@ class _HomeScreenState extends State<HomeScreen> {
                 textAlign: TextAlign.left,
                 text: TextSpan(children: [
                   TextSpan(
-                      text: 'Khám phá',
-                      style: Styles.heading1
-                          .copyWith(fontWeight: FontWeight.w100)),
-                  TextSpan(text: '\nthực đơn', style: Styles.heading1)
+                    text: 'Khám phá',
+                    style: TextStyle(
+                      fontSize: Styles.heading1.fontSize,
+                      fontWeight: FontWeight.w100,
+                      color: Styles.heading1.color,
+                    ),
+                  ),
+                  TextSpan(
+                    text: '\nthực đơn',
+                    style: TextStyle(
+                      fontSize: Styles.heading1.fontSize,
+                      fontWeight: Styles.heading1.fontWeight,
+                      color: Styles.heading1.color,
+                    ),
+                  ),
                 ]),
               ),
               SizedBox(height: 16),
@@ -82,18 +72,26 @@ class _HomeScreenState extends State<HomeScreen> {
                         borderRadius: BorderRadius.circular(30),
                       ),
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Icon(Icons.search, color: Colors.grey),
                           SizedBox(width: 8),
                           Flexible(
-                            child: TextField(
-                              decoration: InputDecoration(
-                                border: InputBorder.none,
-                                hintText: "Tìm kiếm menu tại đây!",
+                            child: Center(
+                              child: TextFormField(
+                                decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  hintText: "Tìm kiếm menu tại đây!",
+                                  suffix: IconButton(
+                                    onPressed: () {},
+                                    color: Colors.grey,
+                                    iconSize: 10,
+                                    icon: Icon(Icons.clear),
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                          Icon(Icons.clear, color: Colors.grey),
+                          )
                         ],
                       ),
                     ),
@@ -106,29 +104,22 @@ class _HomeScreenState extends State<HomeScreen> {
                       icon: SvgPicture.asset('assets/icons/Chat_fill.svg'))
                 ],
               ),
-              // Popular Section
+              Gap(size.height * 0.02),
               Text(
                 'Phổ biến',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 16),
-              GridView.count(
-                shrinkWrap: true,
-                crossAxisCount: 3,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
-                physics: NeverScrollableScrollPhysics(),
-                children: List.generate(3, (index) {
-                  return _buildPopularMenuItem(index);
-                }),
+              Gap(size.height * 0.02),
+              Container(
+                height: size.height * 0.25,
+                child: PopularMenuItem(size: size),
               ),
-              SizedBox(height: 24),
-              // Suggested Section
+              Gap(size.height * 0.02),
               Text(
                 'Gợi ý thực đơn',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 16),
+              Gap(size.height * 0.02),
               GridView.count(
                 shrinkWrap: true,
                 crossAxisCount: 2,
@@ -136,64 +127,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisSpacing: 8,
                 physics: NeverScrollableScrollPhysics(),
                 children: List.generate(4, (index) {
-                  return _buildSuggestedMenuItem(index);
+                  return SuggestedMenuItem(index: index);
                 }),
               ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPopularMenuItem(int index) {
-    // Placeholder widget for popular menu items
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: Colors.grey[300],
-        image: DecorationImage(
-          image: AssetImage('assets/icons/profile.png'),
-          fit: BoxFit.cover,
-        ),
-      ),
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Text(
-            'Bệnh ${index == 0 ? "Gout" : index == 1 ? "tiểu đường" : "thịnh hành"}',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSuggestedMenuItem(int index) {
-    // Placeholder widget for suggested menu items
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: Colors.grey[300],
-        image: DecorationImage(
-          image: AssetImage('assets/icons/profile.png'),
-          fit: BoxFit.cover,
-        ),
-      ),
-      child: Align(
-        alignment: Alignment.bottomCenter,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Bệnh gút', // Replace with appropriate text
-                style:
-                    TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-              ),
-              Icon(Icons.favorite_border, color: Colors.white),
             ],
           ),
         ),

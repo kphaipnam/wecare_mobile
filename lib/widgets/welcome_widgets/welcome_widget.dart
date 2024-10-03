@@ -10,8 +10,8 @@ import 'package:gap/gap.dart';
 import 'package:get/get.dart';
 import 'package:top_snackbar_flutter/custom_snack_bar.dart';
 
-import '../utils/app_styles.dart';
-import 'custom_snackbar.dart';
+import '../../utils/app_styles.dart';
+import '../others/custom_snackbar.dart';
 
 class WelcomeWidget extends StatelessWidget {
   const WelcomeWidget({super.key});

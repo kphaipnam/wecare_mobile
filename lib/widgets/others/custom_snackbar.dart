@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../utils/app_styles.dart';
+import '../../utils/app_styles.dart';
 
 void showCustomTopSnackbar({
   required String title,
@@ -12,8 +12,9 @@ void showCustomTopSnackbar({
     content,
     snackPosition: SnackPosition.TOP,
     margin: const EdgeInsets.only(top: 20, left: 10, right: 10),
-    backgroundColor: Styles.cardColor,
+    // backgroundColor: Styles.cardColor,
     colorText: Styles.textColor,
+
     borderRadius: 10,
     duration: Duration(seconds: 2),
     shouldIconPulse: true,
