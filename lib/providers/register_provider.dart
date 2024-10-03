@@ -49,11 +49,11 @@ class RegisterProvider with ChangeNotifier {
       return 'Nhớ nhập mật khẩu nha!';
     }
     if (!RegExp(
-            r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$')
+            r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d!@#$%^&*]{8,16}$')
         .hasMatch(value)) {
       return 'Mật khẩu phải giống như thế này:\n'
-          '- Độ dài tối thiểu: Ít nhất 8 ký tự.\n'
-          '- Ít nhất một ký tự chữ hoa, chữ thường và chữ số.\n';
+          '- Mật khẩu có độ dài từ 8 - 16 ký tự.\n'
+          '- Ít nhất một ký tự in hoa, kí tự thường và số.\n';
     }
     return null;
   }

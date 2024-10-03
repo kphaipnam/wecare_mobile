@@ -1,3 +1,4 @@
+import 'package:exe201/providers/home_provider.dart';
 import 'package:exe201/providers/login_provider.dart';
 import 'package:exe201/providers/navigation_provider.dart';
 import 'package:exe201/providers/register_provider.dart';
@@ -15,19 +16,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:get/get_navigation/src/routes/transitions_type.dart';
 import 'package:provider/provider.dart';
 import 'helper/dependencies.dart' as depen;
 
 Future<void> main() async {
   await dotenv.load(fileName: 'assets/.env');
-  await depen.inti();
-  runApp(MultiProvider(providers: [
-    ChangeNotifierProvider(create: (_) => NavigationProvider()),
-    ChangeNotifierProvider(create: (_) => UserProvider()),
-    ChangeNotifierProvider(create: (_) => RegisterProvider()),
-    ChangeNotifierProvider(create: (_) => LoginProvider()),
-    ChangeNotifierProvider(create: (_) => SurveyProvider()),
-  ], child: MyApp()));
+  await depen.GetXDependencies.init();
+  runApp(depen.ProviderDependencies.injectProviders(child: MyApp()));
 }
 
 class MyApp extends StatefulWidget {
@@ -45,18 +41,36 @@ class _MyAppState extends State<MyApp> {
       userProvider.setTokenDefault();
     });
     return GetMaterialApp(
-        initialRoute: userProvider.token == null || userProvider.isTokenExpired() ? '/' : '/navigation',
-        getPages: [
-          GetPage(name: '/', page: () => WelcomeScreen()),
-          GetPage(name: '/navigation', page: () => BottomNavigation()),
-          GetPage(name: '/login', page: () => LoginScreen()),
-          GetPage(name: '/register', page: () => RegisterScreen()),
-          GetPage(name: '/survey', page: () => SurveyScreen()),
-        ],
-        title: AppConstants.APP_NAME,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
-          useMaterial3: true,
-        ),);
+      initialRoute: userProvider.token == null || userProvider.isTokenExpired()
+          ? '/navigation'
+          : '/navigation',
+      getPages: [
+        GetPage(
+            name: '/',
+            page: () => WelcomeScreen(),
+            transition: Transition.upToDown),
+        GetPage(
+            name: '/navigation',
+            page: () => BottomNavigation(),
+            transition: Transition.fade),
+        GetPage(
+            name: '/login',
+            page: () => LoginScreen(),
+            transition: Transition.upToDown),
+        GetPage(
+            name: '/register',
+            page: () => RegisterScreen(),
+            transition: Transition.upToDown),
+        GetPage(
+            name: '/survey',
+            page: () => SurveyScreen(),
+            transition: Transition.upToDown),
+      ],
+      title: AppConstants.APP_NAME,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
+        useMaterial3: true,
+      ),
+    );
   }
 }

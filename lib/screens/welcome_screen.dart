@@ -16,6 +16,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final userProvider = Provider.of<UserProvider>(context, listen: false);
+      userProvider.showWelcomeModal(context); // Automatically show the modal
+    });
   }
 
   Widget build(BuildContext context) {
@@ -24,7 +28,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         backgroundColor: Colors.white,
         body: GestureDetector(
             onTap: () => userProvider.showWelcomeModal(context),
-            child: Row(
+            child: Container(
+                child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Column(
@@ -42,12 +47,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     Image.asset('assets/images/Group 36308.jpg'),
                     Image.asset('assets/images/Group 36307.jpg'),
                     Image.asset('assets/images/Group 36308.jpg'),
-
                     Image.asset('assets/images/Group 36307.jpg'),
-
                   ],
                 )
               ],
-            )));
+            ))));
   }
 }

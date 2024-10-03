@@ -20,6 +20,8 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
+  bool _obscureText = true;
+
   @override
   Widget build(BuildContext context) {
     final size = AppLayout.getSize(context);
@@ -76,7 +78,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     return Column(children: [
                       TextFormField(
                         controller: loginProvider.phoneController,
-                        autofocus: true,
+                        autofocus: false,
                         keyboardType: TextInputType.phone,
                         inputFormatters: <TextInputFormatter>[
                           FilteringTextInputFormatter.allow(
@@ -100,11 +102,23 @@ class _LoginScreenState extends State<LoginScreen> {
                           ? Gap(size.height * 0.01)
                           : Gap(size.height * 0.05),                      TextFormField(
                         controller: loginProvider.passwordController,
-                        obscureText: true,
-                        autofocus: true,
+                        obscureText: _obscureText,
+                        autofocus: false,
                         decoration: InputDecoration(
                           labelText: 'Mật khẩu',
                           labelStyle: Styles.heading4,
+                          suffixIcon: IconButton(
+                              icon: Icon(
+                                _obscureText
+                                    ? Icons.visibility
+                                    : Icons.visibility_off,
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  _obscureText =
+                                  !_obscureText;
+                                });
+                              }),
                           enabledBorder: UnderlineInputBorder(
                               borderSide: BorderSide(
                                   color: Styles.text2Color, width: 3)),

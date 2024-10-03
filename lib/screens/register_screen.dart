@@ -17,6 +17,7 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
+  bool _obscureText = true;
   @override
   Widget build(BuildContext context) {
     final registerProvider = Provider.of<RegisterProvider>(context);
@@ -37,7 +38,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
               TweenAnimationBuilder<double>(
                 tween: Tween<double>(
-                    begin: 0, end: registerProvider.completedFields / registerProvider.totalFields),
+                    begin: 0,
+                    end: registerProvider.completedFields /
+                        registerProvider.totalFields),
                 duration: Duration(milliseconds: 500),
                 builder: (context, value, child) {
                   return LinearProgressIndicator(
@@ -50,7 +53,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 },
               ),
 
-              usableSize< 700
+              usableSize < 700
                   ? Gap(size.height * 0.005)
                   : Gap(size.height * 0.02),
               Divider(
@@ -96,7 +99,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         return null;
                       },
                     ),
-                    usableSize< 700
+                    usableSize < 700
                         ? Gap(size.height * 0.005)
                         : Gap(size.height * 0.05),
                     TextFormField(
@@ -115,16 +118,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         validator: (value) {
                           return registerProvider.validatePhone(value ?? '');
                         }),
-                    usableSize< 700
+                    usableSize < 700
                         ? Gap(size.height * 0.005)
                         : Gap(size.height * 0.05),
                     TextFormField(
                       controller: registerProvider.passwordController,
-                      obscureText: true,
+                      obscureText: _obscureText,
                       autofocus: true,
                       decoration: InputDecoration(
                         labelText: 'Mật khẩu',
                         labelStyle: Styles.heading4,
+                        suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscureText
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                _obscureText =
+                                !_obscureText;
+                              });
+                            }),
                         enabledBorder: UnderlineInputBorder(
                             borderSide:
                                 BorderSide(color: Styles.text2Color, width: 3)),

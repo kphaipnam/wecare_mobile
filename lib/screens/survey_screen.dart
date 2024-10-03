@@ -119,7 +119,6 @@ Widget _firstSurvey(BuildContext context, List<String> _tempSelectedDisease,
                   'Gout là.....Gout là.....Gout là.....Gout là.....Gout là.....Gout là.....Gout là.....Gout là.....Gout là.....',
               child: ElevatedButton(
                   onPressed: () => onDiseaseToggle('Gout'),
-                  autofocus: true,
                   style: ElevatedButton.styleFrom(
                     fixedSize: Size(size.width * 0.9, size.height * 0.2),
                     padding: EdgeInsets.symmetric(
@@ -148,7 +147,6 @@ Widget _firstSurvey(BuildContext context, List<String> _tempSelectedDisease,
                   'Tiểu đường là....Tiểu đường là....Tiểu đường là....Tiểu đường là....Tiểu đường là....Tiểu đường là....Tiểu đường là....',
               child: ElevatedButton(
                   onPressed: () => onDiseaseToggle('Tiểu đường'),
-                  autofocus: true,
                   style: ElevatedButton.styleFrom(
                     fixedSize: Size(size.width * 0.9, size.height * 0.2),
                     padding: EdgeInsets.symmetric(
