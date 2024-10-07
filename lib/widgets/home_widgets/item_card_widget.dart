@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gemini/flutter_gemini.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../utils/app_styles.dart';
@@ -20,38 +21,48 @@ class SuggestedMenuItem extends StatelessWidget {
               color: Styles.cardColor,
             ),
             child: Container(
-                margin: EdgeInsets.all(10),
+                margin: EdgeInsets.only(left: 10, right: 10, top: 12),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Expanded(
                       child: Image.asset(
                         'assets/images/card_preview.png',
-                        fit: BoxFit.contain,
+                        fit: BoxFit.cover,
                       ),
                     ),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Container(
                           padding: EdgeInsets.all(5),
+                          margin: EdgeInsets.only(left: 10),
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(color: Styles.text3Color)),
-                          child: Text('Cá hồi ....', style: Styles.normal.copyWith(fontWeight: FontWeight.bold, color: Colors.black)),
+                          child: Text('Cá hồi ....',
+                              style: Styles.normal.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black)),
                         ),
-                        Spacer(),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                          Text('200', style: Styles.normal.copyWith(
-                            color: Styles.text2Color
-                          )),
-                            IconButton(onPressed: (){}, icon: FaIcon(FontAwesomeIcons.heart,color: Styles.text3Color,)),
-                          ]
-                        )
+                        // Spacer(),
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        //   children: [
+                        //   Text('200', style: Styles.normal.copyWith(
+                        //     color: Styles.text2Color
+                        //   )),
+                        IconButton(
+                            onPressed: () {},
+                            icon: FaIcon(
+                              FontAwesomeIcons.heart,
+                              color: Styles.text3Color,
+                              semanticLabel: 'null',
+                            )),
+                        // ]
+                        // )
                       ],
                     )
                   ],

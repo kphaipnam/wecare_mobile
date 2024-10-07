@@ -9,6 +9,7 @@ import '../data/api/api_client.dart';
 import '../providers/home_provider.dart';
 import '../providers/login_provider.dart';
 import '../providers/navigation_provider.dart';
+import '../providers/profile_provider.dart';
 import '../providers/register_provider.dart';
 import '../providers/survey_provider.dart';
 import '../providers/user_provider.dart';
@@ -28,6 +29,7 @@ class ProviderDependencies {
         ChangeNotifierProvider(create: (_) => LoginProvider()),
         ChangeNotifierProvider(create: (_) => SurveyProvider()),
         ChangeNotifierProvider(create: (_) => HomeProvider()),
+        ChangeNotifierProvider(create: (_) => ProfileProvider()),
       ],
       child: child,
     );

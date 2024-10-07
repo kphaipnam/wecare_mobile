@@ -7,6 +7,7 @@ import 'package:exe201/providers/user_provider.dart';
 import 'package:exe201/screens/bottom_navigation_bar.dart';
 import 'package:exe201/screens/home_screen.dart';
 import 'package:exe201/screens/login_screen.dart';
+import 'package:exe201/screens/notification_screen.dart';
 import 'package:exe201/screens/register_screen.dart';
 import 'package:exe201/screens/survey_screen.dart';
 import 'package:exe201/screens/welcome_screen.dart';
@@ -48,7 +49,7 @@ class _MyAppState extends State<MyApp> {
         GetPage(
             name: '/',
             page: () => WelcomeScreen(),
-            transition: Transition.upToDown),
+            transition: Transition.fade),
         GetPage(
             name: '/navigation',
             page: () => BottomNavigation(),
@@ -56,15 +57,19 @@ class _MyAppState extends State<MyApp> {
         GetPage(
             name: '/login',
             page: () => LoginScreen(),
-            transition: Transition.upToDown),
+            transition: Transition.fade),
         GetPage(
             name: '/register',
             page: () => RegisterScreen(),
-            transition: Transition.upToDown),
+            transition: Transition.fade),
         GetPage(
             name: '/survey',
             page: () => SurveyScreen(),
-            transition: Transition.upToDown),
+            transition: Transition.fade),
+        GetPage(
+            name: '/notify',
+            page: () => NotificationScreen(),
+            transition: Transition.fade),
       ],
       title: AppConstants.APP_NAME,
       theme: ThemeData(

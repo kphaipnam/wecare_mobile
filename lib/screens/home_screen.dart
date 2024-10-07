@@ -8,7 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 
 import '../utils/app_styles.dart';
-import '../widgets/home_widgets/custom_appbar_widget.dart';
+import '../widgets/home_widgets/home_appbar_widget.dart';
 import '../widgets/home_widgets/item_card_widget.dart';
 import '../widgets/home_widgets/popular_menu_widget.dart';
 
@@ -29,6 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         toolbarHeight: usableHeight * 0.08,
         backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         title: CustomAppBar(),
       ),
       body: Container(
