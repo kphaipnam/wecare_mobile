@@ -14,7 +14,7 @@ class LoginProvider extends ChangeNotifier {
   void onFieldChanged() {
     _completedFields = 0;
     print(phoneController.value);
-    if (validatePhone(phoneController.text) == null &&
+    if (validateUsernameOrEmail(phoneController.text) == null &&
         phoneController.text.isNotEmpty) {
       _completedFields++;
     }
@@ -26,16 +26,23 @@ class LoginProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  String? validatePhone(String value) {
+  String? validateUsernameOrEmail(String value) {
     if (value.isEmpty) {
-      return 'Đừng quên nhập số điện thoại nữa!';
+      return 'Đừng quên nhập tên người dùng hoặc email!';
     }
-    if (!RegExp(
-            r'^(?:\+84|0)(?:3[2-9]|5[6|8|9]|7[0-6-9]|8[1-5]|9[0-9])[0-9]{7}$')
-        .hasMatch(value)) {
-      return 'Hình như số điện thoại bị thiếu gì rồi!';
+
+    final emailRegExp = RegExp(
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+    );
+
+    if (!emailRegExp.hasMatch(value)) {
+      final usernameRegExp = RegExp(r'^[a-zA-Z0-9._-]{3,}$');
+      if (!usernameRegExp.hasMatch(value)) {
+        return 'Tên người dùng hoặc email không hợp lệ!';
+      }
     }
-    return null;
+
+    return null; // Không có lỗi
   }
 
   String? validatePassword(String value) {

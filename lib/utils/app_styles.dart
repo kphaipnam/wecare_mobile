@@ -10,6 +10,7 @@ class Styles {
   static Color text2Color = const Color(0xffFF8718);
   static Color text3Color = const Color(0xff2DB515);
   static Color cardColor = const Color(0xFFf4f4f4);
+  static Color cardColor2 = const Color(0xFF43D685);
   static Color buttonColor = const Color(0xFFffa600);
   static TextStyle heading = GoogleFonts.montserrat(
     fontSize: 36,

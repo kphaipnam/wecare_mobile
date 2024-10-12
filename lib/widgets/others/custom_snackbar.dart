@@ -14,7 +14,7 @@ void showCustomTopSnackbar({
     margin: const EdgeInsets.only(top: 20, left: 10, right: 10),
     // backgroundColor: Styles.cardColor,
     colorText: Styles.textColor,
-
+    backgroundColor: Styles.bgColor,
     borderRadius: 10,
     duration: Duration(seconds: 2),
     shouldIconPulse: true,

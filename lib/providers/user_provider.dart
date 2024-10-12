@@ -12,12 +12,14 @@ class UserProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   bool _modalShown = false;
   bool get modalShown => _modalShown;
+  String? _id = '';
+  String? get id => _id;
   String? _token = '';
   String? get token => _token;
   DateTime? _ex;
   DateTime? get ex => _ex;
-  String? _role = '';
-  String? get role => _role;
+  int? _role = null;
+  int? get role => _role;
   final box = GetStorage();
   UserProvider() {
     setTokenDefault();
@@ -44,7 +46,9 @@ class UserProvider extends ChangeNotifier {
     box.remove('token_expiry');
     _ex = null;
     box.remove('role');
-    _role = '';
+    _role = null;
+    box.remove('user_id');
+    _id = '';
     notifyListeners();
   }
 
@@ -53,11 +57,13 @@ class UserProvider extends ChangeNotifier {
     final expiryString = box.read('token_expiry');
     _ex = expiryString != null ? DateTime.parse(expiryString) : null;
     _role = box.read('role');
+    _id = box.read('user_id');
     notifyListeners();
-// print('notifyListeners called');
   }
 
-  void setToken(String? token, DateTime? ex, String? role) {
+  void setToken(String? token, DateTime? ex, int? role, String? userID) {
+    box.write('user_id', userID);
+    _id = userID;
     box.write('token', token);
     _token = token;
     box.write('token_expiry', ex?.toIso8601String());
@@ -65,10 +71,6 @@ class UserProvider extends ChangeNotifier {
     box.write('role', role);
     _role = role;
     notifyListeners();
-// print('notifyListeners called');
-// print("Token:${token}");
-// print("ex:${ex}");
-// print("role:${role}");
   }
 
 

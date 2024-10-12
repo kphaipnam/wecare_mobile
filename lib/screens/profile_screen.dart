@@ -1,15 +1,26 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:circular_countdown_timer/circular_countdown_timer.dart';
+import 'package:exe201/providers/external_services_provider.dart';
+import 'package:exe201/providers/user_provider.dart';
+import 'package:exe201/utils/app_constants.dart';
 import 'package:exe201/utils/app_layouts.dart';
+import 'package:exe201/widgets/health_widgets/custom_form_dialog.dart';
 import 'package:exe201/widgets/others/custom_dialog.dart';
 import 'package:exe201/widgets/others/custom_snackbar.dart';
 import 'package:exe201/widgets/profile_widgets/menu_item_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
 
+import '../controllers/user_controller.dart';
+import '../providers/navigation_provider.dart';
 import '../providers/profile_provider.dart';
 import '../utils/app_styles.dart';
+import '../widgets/others/custom_countdown.dart';
+import '../widgets/profile_widgets/user_detail_popup.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -17,7 +28,10 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final profileProvider = Provider.of<ProfileProvider>(context);
+    final externalProvider = Provider.of<ExternalProvider>(context);
+    final box = GetStorage();
     final size = AppLayout.getSize(context);
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -25,16 +39,19 @@ class ProfileScreen extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.menu, color: Colors.green),
+          icon: Icon(Icons.menu, color: Styles.text3Color),
           onPressed: () {},
         ),
         actions: [
           IconButton(
-            icon: Icon(Icons.search, color: Colors.grey),
-            onPressed: () {},
+            icon: Icon(Icons.search, color: Styles.textColor),
+            onPressed: () {
+              Provider.of<NavigationProvider>(context, listen: false)
+                  .setCurrentIndex(0);
+            },
           ),
           IconButton(
-            icon: Icon(Icons.settings, color: Colors.green),
+            icon: Icon(Icons.settings, color: Styles.text3Color),
             onPressed: () {},
           ),
         ],
@@ -52,7 +69,7 @@ class ProfileScreen extends StatelessWidget {
               radius: 50,
               backgroundImage: AssetImage('assets/icons/profile.png'),
             ),
-            Text('Carely', style: Styles.heading1),
+            Text(box.read('user_id') ?? 'Carely', style: Styles.heading1),
             SizedBox(height: 10),
             // Premium button
             InkWell(
@@ -64,21 +81,17 @@ class ProfileScreen extends StatelessWidget {
                     bottomLeft: Radius.circular(50)),
               ),
               onTap: () {
-                AwesomeDialog(
-                  context: context,
-                  dialogType: DialogType.info,
-                  animType: AnimType.bottomSlide,
-                  title: 'Đang chuyển hướng',
-                  titleTextStyle: Styles.heading3.copyWith(fontWeight: FontWeight.w700),
-                  desc:
-                      'Đăng kí thành viên',
-                  descTextStyle: Styles.heading4,
-                  // btnOkColor: Styles.text2Color,
-                  // btnOkText: 'Tôi muốn đăng xuất',
-                  // btnOkOnPress: () {
-                  //   // Logic khi người dùng muốn đăng xuất
-                  // },
-                ).show();
+                CustomDialog(
+                  title: 'Thông báo chuyển hướng',
+                  description:
+                      'Đăng kí thành viên để tận hưởng những ưu đãi không giới hạn!',
+                  countdownDuration: 5,
+                  enableCountdown: true,
+                  isReverse: true,
+                  cancelText: 'Thôi, không cần nữa',
+                  countdownAction: () => externalProvider
+                      .openBrowser(AppConstants.ZALO_SUPPORT_LINK),
+                ).showAwesomeDialog(context);
               },
               child: Container(
                 padding: EdgeInsets.all(16.0),
@@ -97,25 +110,46 @@ class ProfileScreen extends StatelessWidget {
                     icon: Icons.person,
                     label: 'Tài khoản',
                     onTap: () {
-                      showCustomTopSnackbar(
-                          title: 'Tính năg chưa phát triển',
-                          content: 'Mời bạn quay lại sau!');
+                      // showCustomTopSnackbar(
+                      //     title: AppConstants.UNAVAILABLE_TITLE_NOTI,
+                      //     content: AppConstants.UNAVAILABLE_DESC_NOTI);
+                      UserDetailsPopup.show(context, Get.find<UserController>().userInfor);
                     },
                   ),
                   MenuItem(
                     icon: Icons.store,
                     label: 'Cửa hàng của bạn',
-                    onTap: () {},
+                    onTap: () {
+                      showCustomTopSnackbar(
+                          title: AppConstants.UNAVAILABLE_TITLE_NOTI,
+                          content: AppConstants.UNAVAILABLE_DESC_NOTI);
+                    },
                   ),
                   MenuItem(
                     icon: Icons.privacy_tip,
                     label: 'Quyền riêng tư',
-                    onTap: () {},
+                    onTap: () {
+                      showCustomTopSnackbar(
+                          title: AppConstants.UNAVAILABLE_TITLE_NOTI,
+                          content: AppConstants.UNAVAILABLE_DESC_NOTI);
+                    },
                   ),
                   MenuItem(
                     icon: Icons.help_outline,
                     label: 'Trợ giúp & Hỗ trợ',
-                    onTap: () {},
+                    onTap: () {
+                      CustomDialog(
+                        title: 'Thông báo chuyển hướng',
+                        description:
+                            'Wecare sẽ chuyển hướng bạn đến bộ phận chăm sóc khách hàng!',
+                        countdownDuration: 10,
+                        enableCountdown: true,
+                        isReverse: true,
+                        cancelText: 'Thôi, không cần nữa',
+                        countdownAction: () => externalProvider
+                            .openBrowser(AppConstants.ZALO_SUPPORT_LINK),
+                      ).showAwesomeDialog(context);
+                    },
                   ),
                   MenuItem(
                     icon: Icons.logout,
@@ -128,17 +162,17 @@ class ProfileScreen extends StatelessWidget {
                         dialogType: DialogType.question,
                         animType: AnimType.bottomSlide,
                         title: 'Ở lại với chúng mình đi mà!',
-                        titleTextStyle: Styles.heading3.copyWith(fontWeight: FontWeight.w700),
+                        titleTextStyle: Styles.heading3
+                            .copyWith(fontWeight: FontWeight.w700),
                         desc: 'Bạn có muốn đăng xuất tài khoản không?',
-                        descTextStyle: Styles.heading4,
+                        descTextStyle: Styles.heading4
+                            .copyWith(fontWeight: FontWeight.w700),
                         btnCancelColor: Styles.text3Color,
                         btnCancelText: 'Uhm....',
-                        btnCancelOnPress: () {
-                        },
+                        btnCancelOnPress: () {},
                         btnOkColor: Styles.text2Color,
                         btnOkText: 'Đăng xuất thôi',
-                        btnOkOnPress: () {
-                        },
+                        btnOkOnPress: () { Provider.of<UserProvider>(context, listen: false).removeToken(); Get.offAllNamed('/');},
                       ).show();
                     },
                   ),

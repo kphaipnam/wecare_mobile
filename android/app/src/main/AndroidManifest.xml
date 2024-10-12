@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:label="WeCare"
         android:name="${applicationName}"
@@ -40,5 +42,7 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <package android:name="com.zing.zalo"/>
+        <package android:name="com.android.chrome"/>
     </queries>
 </manifest>

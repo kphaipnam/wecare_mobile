@@ -1,12 +1,21 @@
+import 'package:exe201/controllers/user_controller.dart';
+import 'package:exe201/models/menu_pagination.dart';
+import 'package:exe201/providers/external_services_provider.dart';
+import 'package:exe201/utils/app_constants.dart';
 import 'package:exe201/utils/app_layouts.dart';
-import 'package:exe201/widgets/others/custom_snackbar.dart';
+import 'package:exe201/widgets/others/custom_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:provider/provider.dart';
 
+import '../controllers/menu_controller.dart';
 import '../utils/app_styles.dart';
 import '../widgets/home_widgets/home_appbar_widget.dart';
 import '../widgets/home_widgets/item_card_widget.dart';
@@ -20,8 +29,26 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final box = GetStorage();
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final menuPagination = MenuPagination(
+        pageNumber: 1,
+        pageSize: 10,
+        sortField: "",
+        sortOrder: 1,
+      );
+      //Map
+      final paginationData = menuPagination.toJson();
+     await Get.find<MenusController>().getMenuWithPagination(paginationData);
+     await Get.find<UserController>().getUserByID(box.read('user_id'));
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final externalProvider = Provider.of<ExternalProvider>(context);
     final size = AppLayout.getSize(context);
     final usableHeight = AppLayout.getUsableHeight(context);
     return Scaffold(
@@ -99,9 +126,16 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   Gap(size.width * 0.01),
                   IconButton(
-                      onPressed: () => showCustomTopSnackbar(
-                          title: 'Xin lỗi',
-                          content: 'Tính năng này hiện vẫn chưa phát triển,'),
+                      onPressed: () => CustomDialog(
+                            title: 'Thông báo chuyển hướng',
+                            description: 'Wecare sẽ kết nối bạn với các bác sĩ',
+                            countdownDuration: 15,
+                            countdownAction: () =>
+                                externalProvider.openContactAppWithPhoneNumber(
+                                    AppConstants.ZALO_SUPPORT_PHONENUMBER),
+                            enableCountdown: true,
+                            cancelText: 'À thôi, không cần',
+                          ).showAwesomeDialog(context),
                       icon: SvgPicture.asset('assets/icons/Chat_fill.svg'))
                 ],
               ),
@@ -121,16 +155,26 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               Gap(size.height * 0.02),
-              GridView.count(
-                shrinkWrap: true,
-                crossAxisCount: 2,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
-                physics: NeverScrollableScrollPhysics(),
-                children: List.generate(4, (index) {
-                  return SuggestedMenuItem(index: index);
-                }),
-              ),
+              GetBuilder<MenusController>(builder: (menuController) {
+                if (menuController.isLoading) {
+                  return Center(child: CircularProgressIndicator());
+                } else {
+                  return menuController.menuList.isEmpty
+                      ? Center(
+                          child: Text('Doesn"t have any menu',
+                              style: Styles.heading3))
+                      : GridView.count(
+                          shrinkWrap: true,
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 8,
+                          physics: NeverScrollableScrollPhysics(),
+                          children: List.generate(4, (index) {
+                            return SuggestedMenuItem(index: index);
+                          }),
+                        );
+                }
+              })
             ],
           ),
         ),

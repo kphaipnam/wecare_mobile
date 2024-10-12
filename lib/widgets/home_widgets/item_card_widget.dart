@@ -4,6 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gemini/flutter_gemini.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 import '../../utils/app_styles.dart';
 
@@ -14,8 +16,7 @@ class SuggestedMenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-        child: Container(
+    return InkWell(onTap: (){Get.toNamed("/menu-detail");}, child:  Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
               color: Styles.cardColor,

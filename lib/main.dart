@@ -6,6 +6,7 @@ import 'package:exe201/providers/survey_provider.dart';
 import 'package:exe201/providers/user_provider.dart';
 import 'package:exe201/screens/bottom_navigation_bar.dart';
 import 'package:exe201/screens/home_screen.dart';
+import 'package:exe201/screens/item_detail_screen.dart';
 import 'package:exe201/screens/login_screen.dart';
 import 'package:exe201/screens/notification_screen.dart';
 import 'package:exe201/screens/register_screen.dart';
@@ -25,6 +26,7 @@ Future<void> main() async {
   await dotenv.load(fileName: 'assets/.env');
   await depen.GetXDependencies.init();
   runApp(depen.ProviderDependencies.injectProviders(child: MyApp()));
+
 }
 
 class MyApp extends StatefulWidget {
@@ -40,10 +42,11 @@ class _MyAppState extends State<MyApp> {
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       userProvider.setTokenDefault();
+      userProvider.isTokenExpired();
     });
     return GetMaterialApp(
       initialRoute: userProvider.token == null || userProvider.isTokenExpired()
-          ? '/navigation'
+          ? '/'
           : '/navigation',
       getPages: [
         GetPage(
@@ -69,6 +72,10 @@ class _MyAppState extends State<MyApp> {
         GetPage(
             name: '/notify',
             page: () => NotificationScreen(),
+            transition: Transition.fade),
+        GetPage(
+            name: '/menu-detail',
+            page: () => ItemDetailScreen(),
             transition: Transition.fade),
       ],
       title: AppConstants.APP_NAME,

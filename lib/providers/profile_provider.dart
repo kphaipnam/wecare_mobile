@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class ProfileProvider extends ChangeNotifier{
+  final String _zaloQrCodeLink = 'http://zaloapp.com/qr/p/8csgov4j53hf';
   int _seconds = 10;
   Timer? _timer;
 
@@ -30,4 +32,5 @@ class ProfileProvider extends ChangeNotifier{
     _timer?.cancel();
     super.dispose();
   }
+
 }

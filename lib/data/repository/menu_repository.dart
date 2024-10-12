@@ -1,0 +1,21 @@
+import 'package:exe201/data/api/api_client.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
+
+import '../../utils/app_constants.dart';
+
+class MenuRepository extends GetxService {
+  final ApiClient apiClient;
+  MenuRepository({required this.apiClient});
+
+  Future<Response> getMenuByPagination({Map<String, dynamic>? body}) async {
+    try {
+      String uri = '${AppConstants.GET_MENU_PAGINATION}';
+      return await apiClient.postData(uri, body, skipTokenCheck: true);
+    } catch (e) {
+      Get.snackbar('Error', e.toString(),
+          margin: EdgeInsets.all(12), snackPosition: SnackPosition.TOP);
+      return Response(statusCode: 500, statusText: 'Error fetching data');
+    }
+  }
+}

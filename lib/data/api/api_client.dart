@@ -35,14 +35,18 @@ class ApiClient extends GetConnect implements GetxService {
     return DateTime.now().isAfter(expiryDate);
   }
 
-  Future<Response> getData(String uri) async{
-    print('get: ${isTokenExpired()}');
-    if (isTokenExpired()) {
-      Get.snackbar('Session expired', 'Please log in again.',snackPosition: SnackPosition.BOTTOM,margin: EdgeInsets.all(12));
+  Future<Response> getData(String uri, {bool skipTokenCheck = false}) async{
+    print('TokenExpired: ${isTokenExpired()}');
+    print('SkipTokenCheck: ${skipTokenCheck}');
+    if (!skipTokenCheck && isTokenExpired()) {
+      Get.snackbar('Session expired', 'Please log in again.',snackPosition: SnackPosition.TOP,margin: EdgeInsets.all(12));
       box.write('token', '');
       return Response(statusCode: 403, bodyString: 'Token expired');
     }
     try{
+      final fullUrl = '$baseUrl$uri';
+      print('Start GET URL: $fullUrl');
+      print('Headers: $_mainHeaders');
       Response res = await get(uri,headers: _mainHeaders);
       print("Connected to DB");
       return res;
@@ -58,11 +62,15 @@ class ApiClient extends GetConnect implements GetxService {
       return Response(statusCode: 403, bodyString: 'Token expired');
     }
     try{
+      final fullUrl = '$baseUrl$uri';
+      print('Start POST URL: $fullUrl');
+      print('Headers: $_mainHeaders');
       Response res= await post(uri, data,headers: _mainHeaders);
-      print("Send request success");
+      print("Send post request success");
+      print(res.statusCode);
       return res;
     }catch(e){
-      return Response(statusCode: 1, statusText: e.toString());
+      return Response(statusCode: 500, statusText: e.toString());
     }
   }
 
@@ -72,6 +80,9 @@ class ApiClient extends GetConnect implements GetxService {
       return Response(statusCode: 403, bodyString: 'Token expired');
     }
     try {
+      final fullUrl = '$baseUrl$uri';
+      print('Start PUT URL: $fullUrl');
+      print('Headers: $_mainHeaders');
       Response res = await put(uri, data, headers: _mainHeaders);
       print("Send request success");
       return res;

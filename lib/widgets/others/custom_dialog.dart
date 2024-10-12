@@ -1,57 +1,77 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-
-import '../../providers/profile_provider.dart';
+import 'package:awesome_dialog/awesome_dialog.dart';
 import '../../utils/app_styles.dart';
+import 'custom_countdown.dart';
 
+class CustomDialog extends StatelessWidget {
+  final String title;
+  final DialogType type;
+  final String description;
+  final bool enableCountdown;
+  final int? countdownDuration;
+  final bool isReverse;
+  final Future<void> Function() countdownAction;
+  final String? cancelText;
+  final String? okText;
+  final VoidCallback? onCancel;
 
-  void showCountdownDialog(BuildContext context) {
-    final countdownProvider = Provider.of<ProfileProvider>(context, listen: false);
+  const CustomDialog({
+    Key? key,
+    required this.title,
+    this.type = DialogType.info,
+    required this.description,
+    required this.enableCountdown,
+    required this.countdownDuration,
+    required this.countdownAction,
+    this.isReverse = true,
+    this.cancelText,
+    this.okText,
+    this.onCancel,
+  }) : super(key: key);
 
-    // Hiển thị dialog với flutter_smart_dialog
-    SmartDialog.show(
-      alignment: Alignment.center,
-      builder: (_) {
-        return Consumer<ProfileProvider>(
-          builder: (context, provider, child) {
-            return Container(
-              padding: EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'Ở lại với chúng mình đi mà!',
-                    style: Styles.heading3,
-                  ),
-                  SizedBox(height: 10),
-                  Text(
-                    'Tự động đăng xuất sau ${provider.seconds} giây',
-                    style: Styles.normal2,
-                  ),
-                  SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () {
-                      SmartDialog.dismiss();
-                      provider.stopCountdown();
-                    },
-                    child: Text('Tôi muốn đăng xuất'),
-                  ),
-                ],
-              ),
-            );
-          },
-        );
-      },
-    );
-
-    Provider.of<ProfileProvider>(context, listen: true).addListener(() {
-      if (countdownProvider.seconds == 0) {
-        SmartDialog.dismiss();
-      }
-    });
+  void showAwesomeDialog(BuildContext context) {
+    AwesomeDialog(
+      context: context,
+      dialogType: type,
+      animType: AnimType.bottomSlide,
+      title: title,
+      titleTextStyle: Styles.heading3.copyWith(fontWeight: FontWeight.w700),
+      body: Column(
+        children: [
+          Text(
+            title,
+            style: Styles.heading3.copyWith(fontWeight: FontWeight.w700),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            description,
+            style: Styles.heading4.copyWith(fontWeight: FontWeight.w700),
+            textAlign: TextAlign.center,
+          ),
+          if (enableCountdown && countdownDuration != null) ...[
+            const SizedBox(height: 16),
+            CustomCountdownWidget(
+              isReverse: isReverse,
+              duration: countdownDuration!,
+              size: MediaQuery.of(context).size,
+              action: countdownAction,
+            ),
+          ],
+        ],
+      ),
+      descTextStyle: Styles.heading4.copyWith(fontWeight: FontWeight.w700),
+      btnCancelColor: Styles.text2Color,
+      btnCancelText: cancelText ?? 'Cancel',
+      btnCancelOnPress: onCancel ?? () {},
+      btnOkColor: Styles.text3Color,
+      btnOkText: okText ?? 'Ok',
+      btnOkOnPress: countdownAction,
+    ).show();
   }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(); // Placeholder, since AwesomeDialog handles showing the dialog
+  }
+}

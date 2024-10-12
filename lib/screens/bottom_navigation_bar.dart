@@ -36,7 +36,7 @@ class _BottomNavigationState extends State<BottomNavigation> {
         children: [
           Expanded(
             child: AnimatedSizeAndFade(
-              fadeDuration: Duration(milliseconds: 600),
+              fadeDuration: Duration(milliseconds: 650),
               child: _widgetOption[navigationProvider.currentIndex],
             ),
           ),

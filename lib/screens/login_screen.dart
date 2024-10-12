@@ -9,6 +9,9 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:provider/provider.dart';
 
+import '../controllers/user_controller.dart';
+import '../models/login_model.dart';
+import '../providers/user_provider.dart';
 import '../utils/app_styles.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -22,11 +25,17 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _obscureText = true;
 
+  void initState() {
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = AppLayout.getSize(context);
-    final usableSize =AppLayout.getUsableHeight(context);
-    final smallSize= AppLayout.isSmallScreen(context);
+    final usableSize = AppLayout.getUsableHeight(context);
+    final smallSize = AppLayout.isSmallScreen(context);
+    final loginProvider = Provider.of<LoginProvider>(context);
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: Padding(
@@ -79,13 +88,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       TextFormField(
                         controller: loginProvider.phoneController,
                         autofocus: false,
-                        keyboardType: TextInputType.phone,
+                        keyboardType: TextInputType.emailAddress,
                         inputFormatters: <TextInputFormatter>[
                           FilteringTextInputFormatter.allow(
-                              RegExp(r'^[0-9+]+$'))
+                            RegExp(r'[a-zA-Z0-9._%+-@]'),
+                          )
                         ],
                         decoration: InputDecoration(
-                          labelText: 'Số điện thoại',
+                          labelText: 'Email hoặc tên người dùng',
                           labelStyle: Styles.heading4,
                           enabledBorder: UnderlineInputBorder(
                               borderSide: BorderSide(
@@ -95,12 +105,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                   color: Styles.text3Color, width: 3)),
                         ),
                         validator: (value) {
-                          return loginProvider.validatePhone(value ?? '');
+                          return loginProvider
+                              .validateUsernameOrEmail(value ?? '');
                         },
                       ),
-                      usableSize< 700
+                      usableSize < 700
                           ? Gap(size.height * 0.01)
-                          : Gap(size.height * 0.05),                      TextFormField(
+                          : Gap(size.height * 0.05),
+                      TextFormField(
                         controller: loginProvider.passwordController,
                         obscureText: _obscureText,
                         autofocus: false,
@@ -115,8 +127,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                               onPressed: () {
                                 setState(() {
-                                  _obscureText =
-                                  !_obscureText;
+                                  _obscureText = !_obscureText;
                                 });
                               }),
                           enabledBorder: UnderlineInputBorder(
@@ -144,19 +155,28 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: Styles.heading2,
                   ),
                 ),
-                InkWell(
-                    onTap: () {
-                      if (_formKey.currentState!.validate()) {
-                        Get.snackbar("...", "....",
-                            snackPosition: SnackPosition.TOP);
-                      }
-                    },
-                    borderRadius: BorderRadius.only(
-                        topLeft: Radius.elliptical(45, 45),
-                        topRight: Radius.circular(15),
-                        bottomLeft: Radius.circular(15),
-                        bottomRight: Radius.circular(15)),
-                    child: SvgPicture.asset("assets/icons/Group 36263.svg")),
+                GetBuilder<UserController>(builder: (controller) {
+                  return InkWell(
+                      onTap: () async {
+                        final UserController userController =
+                            Get.find<UserController>();
+                        if (_formKey.currentState!.validate()) {
+                          LoginModel loginModel = LoginModel(
+                            usernameOrEmail: loginProvider.phoneController.text,
+                            password: loginProvider.passwordController.text,
+                          );
+                          await userController.login(data: loginModel);
+                        }
+                      },
+                      borderRadius: BorderRadius.only(
+                          topLeft: Radius.elliptical(45, 45),
+                          topRight: Radius.circular(15),
+                          bottomLeft: Radius.circular(15),
+                          bottomRight: Radius.circular(15)),
+                      child: controller.isLoading
+                          ? CircularProgressIndicator()
+                          : SvgPicture.asset("assets/icons/Group 36263.svg"));
+                })
               ]),
 
               // ElevatedButton(
@@ -181,17 +201,21 @@ class _LoginScreenState extends State<LoginScreen> {
                       Get.offNamed('/');
                     },
                     child: Text('Đổi phương thức đăng nhập',
-                        style:  smallSize ?Styles.heading4:Styles.heading4.copyWith(fontSize: 14) ),
+                        style: smallSize
+                            ? Styles.heading4
+                            : Styles.heading4.copyWith(fontSize: 14)),
                   ),
                   TextButton(
                     onPressed: () {
                       // Quên mật khẩu
                     },
-                    child: Text('Quên mật khẩu', style: smallSize ?Styles.heading4:Styles.heading4.copyWith(fontSize: 14)),
+                    child: Text('Quên mật khẩu',
+                        style: smallSize
+                            ? Styles.heading4
+                            : Styles.heading4.copyWith(fontSize: 14)),
                   ),
                 ],
               ),
-              Spacer(),
               Spacer(),
             ],
           ),

@@ -1,4 +1,5 @@
 import 'package:exe201/screens/register_screen.dart';
+import 'package:exe201/utils/app_constants.dart';
 import 'package:exe201/utils/app_layouts.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +9,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
-import 'package:top_snackbar_flutter/custom_snack_bar.dart';
 
 import '../../utils/app_styles.dart';
 import '../others/custom_snackbar.dart';
@@ -68,9 +68,8 @@ class WelcomeWidget extends StatelessWidget {
                       child: IconButton(
                         onPressed: () {
                           showCustomTopSnackbar(
-                              title: 'Wecare báo cáo!',
-                              content:
-                                  'Tính năng hiện đang phát triển và vẫn chưa ra mắt');
+                              title: AppConstants.UNAVAILABLE_TITLE_NOTI,
+                              content: AppConstants.UNAVAILABLE_DESC_NOTI);
                         },
                         icon: SvgPicture.asset("assets/icons/logo_facebook.svg",
                             width: size.width * 0.12),
@@ -84,9 +83,9 @@ class WelcomeWidget extends StatelessWidget {
                       child: IconButton(
                         onPressed: () {
                           showCustomTopSnackbar(
-                              title: 'Wecare báo cáo!',
+                              title: AppConstants.UNAVAILABLE_TITLE_NOTI,
                               content:
-                                  'Tính năng hiện đang phát triển và vẫn chưa ra mắt');
+                                  AppConstants.UNAVAILABLE_DESC_NOTI);
                         },
                         icon: SvgPicture.asset("assets/icons/logo_google.svg",
                             width: size.width * 0.12),

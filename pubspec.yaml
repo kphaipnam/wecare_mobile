@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.3.4 <4.0.0'
+  sdk: '>=3.3.0 <4.0.0'
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -37,7 +37,6 @@ dependencies:
   get_storage: ^2.1.1
   web_socket_channel: ^3.0.0
   provider: ^6.1.2
-  top_snackbar_flutter: ^3.1.0
   gap: ^3.0.1
   dart_jsonwebtoken: ^2.14.0
   shimmer: ^3.0.0
@@ -57,7 +56,11 @@ dependencies:
   awesome_dialog: ^3.2.1
   animated_size_and_fade: ^4.0.0
   flutter_smart_dialog: ^4.9.8+2
-
+  url_launcher: ^6.3.0
+  permission_handler: ^10.2.0
+  circular_countdown_timer: ^0.2.3
+  youtube_player_flutter:  ^9.0.4
+#  smart_popup: ^2.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -97,27 +100,27 @@ flutter:
   # "family" key with the font family name, and a "fonts" key with a
   # list giving the asset and other descriptors for the font. For
   # example:
-fonts:
-  - family: SVN_Visby
-    fonts:
-      - asset: fonts/SVN_Visby/SVN-Visby CF Regular.otf
-      - asset: fonts/SVN_Visby/SVN-Visby CF Medium.otf
-        weight: 500
-      - asset: fonts/SVN_Visby/SVN-Visby CF Bold.otf
-        weight: 700
-      - asset: fonts/SVN_Visby/SVN-Visby CF DemiBold.otf
-        weight: 600
-      - asset: fonts/SVN_Visby/SVN-Visby CF ExtraBold.otf
-        weight: 800
-        style: italic
-  - family: HV Pinocchio
-    fonts:
-      - asset: fonts/HV Pinocchio/HV Pinocchio Regular.ttf
-      - asset: fonts/HV Pinocchio/HV Pinocchio Italic.ttf
-        style: italic
-      - asset: fonts/HV Pinocchio/HV Pinocchio Alternative.ttf
-      - asset: fonts/HV Pinocchio/HV Pinocchio Bold.ttf
-        weight: 700
+#fonts:
+#  - family: SVN_Visby
+#    fonts:
+#      - asset: fonts/SVN_Visby/SVN-Visby CF Regular.otf
+#      - asset: fonts/SVN_Visby/SVN-Visby CF Medium.otf
+#        weight: 500
+#      - asset: fonts/SVN_Visby/SVN-Visby CF Bold.otf
+#        weight: 700
+#      - asset: fonts/SVN_Visby/SVN-Visby CF DemiBold.otf
+#        weight: 600
+#      - asset: fonts/SVN_Visby/SVN-Visby CF ExtraBold.otf
+#        weight: 800
+#        style: italic
+#  - family: HV Pinocchio
+#    fonts:
+#      - asset: fonts/HV Pinocchio/HV Pinocchio Regular.ttf
+#      - asset: fonts/HV Pinocchio/HV Pinocchio Italic.ttf
+#        style: italic
+#      - asset: fonts/HV Pinocchio/HV Pinocchio Alternative.ttf
+#      - asset: fonts/HV Pinocchio/HV Pinocchio Bold.ttf
+#        weight: 700
 
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
