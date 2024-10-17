@@ -1,3 +1,4 @@
+import 'package:animated_size_and_fade/animated_size_and_fade.dart';
 import 'package:exe201/utils/app_layouts.dart';
 import 'package:flutter/material.dart';
 
@@ -13,7 +14,8 @@ class HealthReport extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('Báo cáo sức khỏe',
-            style: Styles.heading2.copyWith(color: Colors.black, fontWeight: FontWeight.w700)),
+            style: Styles.heading2
+                .copyWith(color: Colors.black, fontWeight: FontWeight.w700)),
         SizedBox(height: 8),
         healthReportGraph(size),
       ],
@@ -37,9 +39,16 @@ class HealthReport extends StatelessWidget {
           ]),
           Expanded(
             child: Center(
-              child: Image.asset(
-                'assets/images/health_report_chart.png', // Placeholder image for the graph
-                fit: BoxFit.cover,
+              child: AnimatedSizeAndFade(
+                fadeInCurve: Easing.legacyAccelerate,
+                fadeOutCurve: Easing.legacyAccelerate,
+                sizeCurve: Curves.linear,
+                sizeDuration: Duration(milliseconds: 300),
+                fadeDuration: Duration(milliseconds: 400),
+                child: Image.asset(
+                  'assets/images/health_report_chart.png', // Placeholder image for the graph
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),

@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 class RegisterProvider with ChangeNotifier {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController userNameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
   int _completedFields = 0;
-  final int _totalFields = 3;
+  final int _totalFields = 5;
 
   int get completedFields => _completedFields;
   int get totalFields => _totalFields;
@@ -29,6 +31,14 @@ class RegisterProvider with ChangeNotifier {
         passwordController.text.isNotEmpty) {
       _completedFields++;
     }
+    if (validateUsername(userNameController.text) == null &&
+        userNameController.text.isNotEmpty) {
+      _completedFields++;
+    }
+    if (validateEmail(emailController.text) == null &&
+        emailController.text.isNotEmpty) {
+      _completedFields++;
+    }
     notifyListeners();
   }
 
@@ -44,12 +54,33 @@ class RegisterProvider with ChangeNotifier {
     return null;
   }
 
+  String? validateEmail(String value) {
+    if (value.isEmpty) {
+      return 'Đừng quên nhập email nữa!';
+    }
+    if (!RegExp(
+            r'^[a-zA-Z0-9]+([._%+-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$')
+        .hasMatch(value)) {
+      return 'Email không hợp lệ, kiểm tra lại nhé!';
+    }
+    return null;
+  }
+
+  String? validateUsername(String value) {
+    if (value.isEmpty) {
+      return 'Vui lòng nhập tên đăng nhập!';
+    }
+    if (!RegExp(r'^[a-zA-Z0-9]{3,20}$').hasMatch(value)) {
+      return 'Tên đăng nhập phải từ 3 đến 20 ký tự và chỉ chứa chữ cái và số!';
+    }
+    return null;
+  }
+
   String? validatePassword(String value) {
     if (value.isEmpty) {
       return 'Nhớ nhập mật khẩu nha!';
     }
-    if (!RegExp(
-            r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d!@#$%^&*]{8,16}$')
+    if (!RegExp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,16}$')
         .hasMatch(value)) {
       return 'Mật khẩu phải giống như thế này:\n'
           '- Mật khẩu có độ dài từ 8 - 16 ký tự.\n'
@@ -63,6 +94,8 @@ class RegisterProvider with ChangeNotifier {
     nameController.dispose();
     phoneController.dispose();
     passwordController.dispose();
+    emailController.dispose();
+    userNameController.dispose();
     super.dispose();
   }
 }

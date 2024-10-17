@@ -10,10 +10,12 @@ class CustomDialog extends StatelessWidget {
   final bool enableCountdown;
   final int? countdownDuration;
   final bool isReverse;
-  final Future<void> Function() countdownAction;
+  final Future<void> Function() countdownAction ;
   final String? cancelText;
   final String? okText;
   final VoidCallback? onCancel;
+  static Future<void> _doNothing() async {}
+
 
   const CustomDialog({
     Key? key,
@@ -21,8 +23,8 @@ class CustomDialog extends StatelessWidget {
     this.type = DialogType.info,
     required this.description,
     required this.enableCountdown,
-    required this.countdownDuration,
-    required this.countdownAction,
+    this.countdownDuration,
+    this.countdownAction = _doNothing,
     this.isReverse = true,
     this.cancelText,
     this.okText,
@@ -33,6 +35,7 @@ class CustomDialog extends StatelessWidget {
     AwesomeDialog(
       context: context,
       dialogType: type,
+      dialogBackgroundColor: Styles.bgColor,
       animType: AnimType.bottomSlide,
       title: title,
       titleTextStyle: Styles.heading3.copyWith(fontWeight: FontWeight.w700),
@@ -43,14 +46,14 @@ class CustomDialog extends StatelessWidget {
             style: Styles.heading3.copyWith(fontWeight: FontWeight.w700),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 5),
           Text(
             description,
             style: Styles.heading4.copyWith(fontWeight: FontWeight.w700),
             textAlign: TextAlign.center,
           ),
           if (enableCountdown && countdownDuration != null) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: 5),
             CustomCountdownWidget(
               isReverse: isReverse,
               duration: countdownDuration!,

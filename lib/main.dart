@@ -1,11 +1,6 @@
-import 'package:exe201/providers/home_provider.dart';
-import 'package:exe201/providers/login_provider.dart';
-import 'package:exe201/providers/navigation_provider.dart';
-import 'package:exe201/providers/register_provider.dart';
-import 'package:exe201/providers/survey_provider.dart';
+
 import 'package:exe201/providers/user_provider.dart';
 import 'package:exe201/screens/bottom_navigation_bar.dart';
-import 'package:exe201/screens/home_screen.dart';
 import 'package:exe201/screens/item_detail_screen.dart';
 import 'package:exe201/screens/login_screen.dart';
 import 'package:exe201/screens/notification_screen.dart';
@@ -13,6 +8,8 @@ import 'package:exe201/screens/register_screen.dart';
 import 'package:exe201/screens/survey_screen.dart';
 import 'package:exe201/screens/welcome_screen.dart';
 import 'package:exe201/utils/app_constants.dart';
+import 'package:exe201/widgets/others/custom_countdown.dart';
+import 'package:exe201/widgets/others/custom_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -37,6 +34,13 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      CustomDialog(title: '', description: '', enableCountdown: false);
+    });
+  }
   @override
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context, listen: false);

@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
 import '../utils/app_styles.dart';
@@ -33,8 +34,7 @@ class _SurveyScreenState extends State<SurveyScreen> {
                 Provider.of<SurveyProvider>(context, listen: false)
                     .updateStep(surveyProvider.currentStep - 1);
               } else {
-                showCustomTopSnackbar(
-                    title: 'Alo', content: 'Bạn không thể quay lại ở bước này');
+                Get.offAllNamed('/navigation');
               }
             },
             icon: Icon(Icons.arrow_back_ios_new),

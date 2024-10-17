@@ -74,6 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               Spacer(),
+
               Text('Wecare chào bạn', style: Styles.heading2),
               SizedBox(height: 8),
               Text('Hoàn thành việc đăng nhập để bắt đầu',
@@ -109,9 +110,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               .validateUsernameOrEmail(value ?? '');
                         },
                       ),
-                      usableSize < 700
-                          ? Gap(size.height * 0.01)
-                          : Gap(size.height * 0.05),
+                      Gap(size.height * 0.05),
                       TextFormField(
                         controller: loginProvider.passwordController,
                         obscureText: _obscureText,
@@ -174,7 +173,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           bottomLeft: Radius.circular(15),
                           bottomRight: Radius.circular(15)),
                       child: controller.isLoading
-                          ? CircularProgressIndicator()
+                          ? CircularProgressIndicator(
+                              color: Styles.text3Color,
+                            )
                           : SvgPicture.asset("assets/icons/Group 36263.svg"));
                 })
               ]),

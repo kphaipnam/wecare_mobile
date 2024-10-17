@@ -1,6 +1,9 @@
+import 'package:exe201/controllers/diet_plan_controller.dart';
 import 'package:exe201/utils/app_layouts.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import '../../utils/app_styles.dart';
 
 class MenuList extends StatefulWidget {
@@ -18,12 +21,17 @@ class _MenuListState extends State<MenuList> {
     'Tên 4',
     'Tên 5',
   ];
+  void initState()  {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Get.find<DietPlanController>().getDietPlan();
+    });
+  }
 
   final GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
   @override
   Widget build(BuildContext context) {
     final size = AppLayout.getSize(context);
-
     return Scaffold(
       body: AnimatedList(
         key: _listKey,

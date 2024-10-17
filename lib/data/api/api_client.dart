@@ -1,3 +1,4 @@
+import 'package:exe201/widgets/others/custom_snackbar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -39,8 +40,9 @@ class ApiClient extends GetConnect implements GetxService {
     print('TokenExpired: ${isTokenExpired()}');
     print('SkipTokenCheck: ${skipTokenCheck}');
     if (!skipTokenCheck && isTokenExpired()) {
-      Get.snackbar('Session expired', 'Please log in again.',snackPosition: SnackPosition.TOP,margin: EdgeInsets.all(12));
+      showCustomTopSnackbar(title: 'Session expired', content: 'Please log in again.');
       box.write('token', '');
+      Get.offAllNamed('/');
       return Response(statusCode: 403, bodyString: 'Token expired');
     }
     try{

@@ -1,6 +1,7 @@
 import 'package:exe201/controllers/health_metric_controller.dart';
 import 'package:exe201/controllers/menu_controller.dart';
 import 'package:exe201/controllers/user_controller.dart';
+import 'package:exe201/data/repository/diet_plan_repository.dart';
 import 'package:exe201/data/repository/health_metric_repository.dart';
 import 'package:exe201/data/repository/menu_repository.dart';
 import 'package:flutter/cupertino.dart';
@@ -10,6 +11,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
 
+import '../controllers/diet_plan_controller.dart';
 import '../data/api/api_client.dart';
 import '../data/repository/user_repository.dart';
 import '../providers/detail_provider.dart';
@@ -29,15 +31,18 @@ class GetXDependencies {
     String BaseUrl = dotenv.env['BASE_URL'] ?? 'none';
     Get.lazyPut(()=>UserProvider());
     Get.lazyPut(() => ApiClient(appBaseUrl: BaseUrl),fenix: true);
-    Get.lazyPut(() => UserController(userPro: Get.find(), userRe: Get.find()),fenix: true);
+    Get.lazyPut(() => UserController(userPro: Get.put(UserProvider()), userRe: Get.find()),fenix: true);
     Get.lazyPut(() => UserRepository(apiClient: Get.find()),fenix: true);
-    Get.lazyPut(() => MenusController(menuRepo: Get.find()),fenix: true);
+    Get.lazyPut(() => MenusController(menuRepo: Get.find()),fenix: true,);
+    Get.lazyPut(() => MenusController(menuRepo: Get.find()),fenix: true,);
     Get.lazyPut(() => MenuRepository(apiClient: Get.find()),fenix: true);
     Get.lazyPut(() => HealthMetricController(
           healthMetricRepo: Get.find(),
-          healthPro: Get.find(),
-        ));
+          healthPro: Get.put(HealthProvider()),
+        ), fenix: true);
     Get.lazyPut(() => HealthMetricRepository(apiClient: Get.find()));
+    Get.lazyPut(() => DietPlanController(dietPlanRepo: Get.find()),fenix: true,);
+    Get.lazyPut(() => DietPlanRepository(apiClient: Get.find()), fenix: true);
   }
 }
 

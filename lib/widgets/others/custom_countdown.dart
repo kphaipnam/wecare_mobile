@@ -24,7 +24,7 @@ class CustomCountdownWidget extends StatelessWidget {
       strokeWidth: 10,
       isReverse: isReverse,
       duration: duration,
-      fillColor: Styles.bgColor,
+      fillColor: Styles.cardColor,
       ringColor: Styles.text3Color,
       onComplete: () async {
         Navigator.of(context).pop();

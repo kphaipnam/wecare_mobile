@@ -1,61 +1,65 @@
 class UserModel {
   String? username;
   String? password;
-  String fullName;
-  String imageUrl;
-  String email;
-  DateTime dob;
-  String address;
-  int gender;
-  String phone;
-  int diseaseType;
-  int userType;
-  int userRole;
-  String id;
-  String createdBy;
-  DateTime createdDate;
-  String lastUpdatedBy;
-  DateTime lastUpdatedDate;
+  String? fullName;
+  String? imageUrl;
+  String? email;
+  DateTime? dob;
+  String? address;
+  int? gender;
+  String? phone;
+  int? diseaseType;
+  int? userType;
+  int? userRole;
+  String? id;
+  String? createdBy;
+  DateTime? createdDate;
+  String? lastUpdatedBy;
+  DateTime? lastUpdatedDate;
 
   UserModel({
-    required this.username,
-    required this.password,
-    required this.fullName,
-    required this.imageUrl,
-    required this.email,
-    required this.dob,
-    required this.address,
-    required this.gender,
-    required this.phone,
-    required this.diseaseType,
-    required this.userType,
-    required this.userRole,
-    required this.id,
-    required this.createdBy,
-    required this.createdDate,
-    required this.lastUpdatedBy,
-    required this.lastUpdatedDate,
+    this.username,
+    this.password,
+    this.fullName,
+    this.phone,
+    this.email,
+    this.imageUrl,
+    this.dob,
+    this.address,
+    this.gender,
+    this.diseaseType,
+    this.userType,
+    this.userRole,
+    this.id,
+    this.createdBy,
+    this.createdDate,
+    this.lastUpdatedBy,
+    this.lastUpdatedDate,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      username: json['username'],
-      password: json['password'],
-      fullName: json['fullName'],
+      username: json['username'] ?? '',
+      password: json['password'] ?? '',
+      fullName: json['fullName'] ?? '',
       imageUrl: json['imageUrl'],
-      email: json['email'],
-      dob: DateTime.parse(json['dob']),
+      email: json['email'] ?? '',
+      dob: json['dob'] != null ? DateTime.parse(json['dob']) : null,
       address: json['address'],
       gender: json['gender'],
-      phone: json['phone'],
+      phone: json['phone'] ?? '',
       diseaseType: json['diseaseType'],
       userType: json['userType'],
       userRole: json['userRole'],
-      id: json['id'],
+      id: json['id'] ?? '',
       createdBy: json['createdBy'],
-      createdDate: DateTime.parse(json['createdDate']),
+      createdDate: json['createdDate'] != null
+          ? DateTime.parse(json['createdDate'])
+          : null,
       lastUpdatedBy: json['lastUpdatedBy'],
-      lastUpdatedDate: DateTime.parse(json['lastUpdatedDate']),
+      lastUpdatedDate: json['lastUpdatedDate'] != null
+          ? DateTime.parse(json['lastUpdatedDate'])
+          : null,
     );
   }
 
@@ -67,16 +71,41 @@ class UserModel {
       'email': email,
       'phone': phone,
     };
-  }  Map<String, dynamic> toJsonUpdate() {
+  }
+
+  Map<String, dynamic> toJsonUpdate() {
     return {
       'fullName': fullName,
       'email': email,
-      'dob': dob.toIso8601String(),
+      'dob': dob?.toIso8601String(),
       'address': address,
       'gender': gender,
       'phone': phone,
       'diseaseType': diseaseType,
       'id': id,
     };
+  }  Map<String, dynamic> toJsonUpdateDisease() {
+    return {
+      'diseaseType': diseaseType,
+    };
+  }
+
+  @override
+  String toString() {
+    return 'UserModel('
+        'username: $username, '
+        'fullName: $fullName, '
+        'email: $email, '
+        'phone: $phone, '
+        'dob: ${dob?.toIso8601String()}, '
+        'address: $address, '
+        'gender: $gender, '
+        'diseaseType: $diseaseType, '
+        'id: $id, '
+        'createdBy: $createdBy, '
+        'createdDate: ${createdDate?.toIso8601String()}, '
+        'lastUpdatedBy: $lastUpdatedBy, '
+        'lastUpdatedDate: ${lastUpdatedDate?.toIso8601String()}'
+        ')';
   }
 }

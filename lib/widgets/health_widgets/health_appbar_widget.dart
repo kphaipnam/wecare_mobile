@@ -1,8 +1,12 @@
+import 'package:exe201/controllers/health_metric_controller.dart';
+import 'package:exe201/controllers/menu_controller.dart';
 import 'package:exe201/providers/health_provider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:provider/provider.dart';
 
 import '../../utils/app_styles.dart';
@@ -21,6 +25,7 @@ class HealthAppBar extends StatelessWidget {
           TextButton(
             onPressed: () {
               healthProvider.setPage(0);
+              Get.find<HealthMetricController>().getHealthMetric();
             },
             child: Container(
                 decoration: BoxDecoration(

@@ -13,7 +13,7 @@ class LoginProvider extends ChangeNotifier {
   }
   void onFieldChanged() {
     _completedFields = 0;
-    print(phoneController.value);
+    // print(phoneController.value);
     if (validateUsernameOrEmail(phoneController.text) == null &&
         phoneController.text.isNotEmpty) {
       _completedFields++;
@@ -22,7 +22,7 @@ class LoginProvider extends ChangeNotifier {
         passwordController.text.isNotEmpty) {
       _completedFields++;
     }
-    print(_completedFields);
+    // print(_completedFields);
     notifyListeners();
   }
 

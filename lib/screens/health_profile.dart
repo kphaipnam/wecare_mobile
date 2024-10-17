@@ -1,4 +1,6 @@
 import 'package:animated_size_and_fade/animated_size_and_fade.dart';
+import 'package:exe201/controllers/diet_plan_controller.dart';
+import 'package:exe201/controllers/health_metric_controller.dart';
 import 'package:exe201/utils/app_layouts.dart';
 import 'package:exe201/widgets/health_widgets/health_appbar_widget.dart';
 import 'package:exe201/widgets/health_widgets/health_overview_widget.dart';
@@ -6,9 +8,14 @@ import 'package:exe201/widgets/health_widgets/health_personalized_widget.dart';
 import 'package:exe201/widgets/health_widgets/health_report_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:provider/provider.dart';
 
+import '../controllers/menu_controller.dart';
+import '../controllers/user_controller.dart';
 import '../providers/health_provider.dart';
+import '../providers/home_provider.dart';
 import '../widgets/health_widgets/menu_list_widget.dart';
 
 class HealthProfile extends StatefulWidget {
@@ -19,6 +26,26 @@ class HealthProfile extends StatefulWidget {
 }
 
 class _HealthProfileState extends State<HealthProfile> {
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+
+      Provider.of<HomeProvider>(context, listen: false).updateDisease(6);
+      if (Get.find<UserController>().userInfor!.userType == 1) {
+        await Get.find<HealthMetricController>().getHealthMetric();
+      } else{
+        await Get.find<HealthMetricController>().getHealthMetric();
+        if (await Get.find<HealthMetricController>()
+                  .healthMetricList?[0]
+                  .weight ==
+              0 ||
+          Get.find<HealthMetricController>().healthMetricList?[0].weight ==
+              null) {
+        // Get.offAllNamed('/survey');
+      }
+    }});
+  }
+
   @override
   Widget build(BuildContext context) {
     final usableHeight = AppLayout.getUsableHeight(context);

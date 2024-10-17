@@ -4,9 +4,15 @@ import 'package:exe201/screens/profile_screen.dart';
 import 'package:exe201/screens/reel_shop.dart';
 import 'package:exe201/utils/app_layouts.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
 import 'package:animated_size_and_fade/animated_size_and_fade.dart';
 
+import '../controllers/menu_controller.dart';
+import '../controllers/user_controller.dart';
+import '../models/menu_pagination.dart';
 import '../providers/navigation_provider.dart';
 import '../utils/app_styles.dart';
 
@@ -18,6 +24,7 @@ class BottomNavigation extends StatefulWidget {
 }
 
 class _BottomNavigationState extends State<BottomNavigation> {
+  final box = GetStorage();
   static final List<Widget> _widgetOption = <Widget>[
     HomeScreen(),
     HealthProfile(),
@@ -25,13 +32,28 @@ class _BottomNavigationState extends State<BottomNavigation> {
     ProfileScreen(),
   ];
 
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final menuPagination = MenuPagination(
+        pageNumber: 1,
+        pageSize: 10,
+        sortField: "",
+        sortOrder: 1,
+      );
+      //Map
+      final paginationData = menuPagination.toJson();
+      await Get.find<MenusController>().getMenuWithPagination(paginationData);
+      await Get.find<UserController>().getUserByID(box.read('user_id'));
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final navigationProvider = Provider.of<NavigationProvider>(context);
     final usableSizeHeight = AppLayout.getUsableHeight(context);
 
-    return  Scaffold(
+    return Scaffold(
       body: Column(
         children: [
           Expanded(
@@ -118,7 +140,5 @@ class _BottomNavigationState extends State<BottomNavigation> {
         ),
       ),
     );
-
   }
-
 }

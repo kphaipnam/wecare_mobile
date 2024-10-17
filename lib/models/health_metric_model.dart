@@ -1,3 +1,5 @@
+import 'package:exe201/models/user_model.dart';
+
 class HealthMetricModel {
   String? id;
   String? createdBy;
@@ -12,6 +14,7 @@ class HealthMetricModel {
   double weight;
   String bloodPressure;
   String note;
+  UserModel? user; // Thêm trường user
 
   HealthMetricModel({
     required this.id,
@@ -27,23 +30,25 @@ class HealthMetricModel {
     required this.weight,
     required this.bloodPressure,
     required this.note,
+    this.user,
   });
 
   factory HealthMetricModel.fromJson(Map<String, dynamic> json) {
     return HealthMetricModel(
-      id: json['id'],
-      createdBy: json['createdBy'],
-      createdDate: DateTime.parse(json['createdDate']),
-      lastUpdatedBy: json['lastUpdatedBy'],
-      lastUpdatedDate: DateTime.parse(json['lastUpdatedDate']),
-      isDeleted: json['isDeleted'],
-      userId: json['userId'],
-      dateRecorded: DateTime.parse(json['dateRecorded']),
-      bloodSugar: (json['bloodSugar'] as num).toDouble(),
-      uricAcid: (json['uricAcid'] as num).toDouble(),
-      weight: (json['weight'] as num).toDouble(),
-      bloodPressure: json['bloodPressure'],
-      note: json['note'],
+      id: json['id'] ?? '',
+      createdBy: json['createdBy'] ?? '',
+      createdDate: _parseDate(json['createdDate']),
+      lastUpdatedBy: json['lastUpdatedBy'] ?? '',
+      lastUpdatedDate: _parseDate(json['lastUpdatedDate']),
+      isDeleted: json['isDeleted'] ?? false,
+      userId: json['userId'] ?? '',
+      dateRecorded: _parseDate(json['dateRecorded']),
+      bloodSugar: (json['bloodSugar'] as num?)?.toDouble() ?? 0.0,
+      uricAcid: (json['uricAcid'] as num?)?.toDouble() ?? 0.0,
+      weight: (json['weight'] as num?)?.toDouble() ?? 0.0,
+      bloodPressure: json['bloodPressure'] ?? '',
+      note: json['note'] ?? '',
+      user: json['user'] != null ? UserModel.fromJson(json['user']) : null,
     );
   }
 
@@ -57,6 +62,14 @@ class HealthMetricModel {
       'weight': weight,
       'bloodPressure': bloodPressure,
       'note': note,
+      'user': user?.toJsonUpdate(),
     };
+  }
+
+  static DateTime? _parseDate(String? dateString) {
+    if (dateString == null || dateString == '0001-01-01T00:00:00') {
+      return null;
+    }
+    return DateTime.tryParse(dateString);
   }
 }
