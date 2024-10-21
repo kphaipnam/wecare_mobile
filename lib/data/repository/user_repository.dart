@@ -22,6 +22,7 @@ class UserRepository extends GetxService {
     return await apiClient.putData('${AppConstants.PUT_UPDATE}', data,
         skipTokenCheck: false);
   }
+
   Future<Response> udpateDiseaseType(Map<String, dynamic> data, String id) async {
     return await apiClient.putData('${AppConstants.PUT_UPDATEDISEASETYPE}/$id', data,
         skipTokenCheck: false);

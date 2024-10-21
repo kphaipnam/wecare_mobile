@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:animated_size_and_fade/animated_size_and_fade.dart';
 import 'package:exe201/controllers/health_metric_controller.dart';
 import 'package:exe201/controllers/user_controller.dart';
@@ -36,6 +38,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final box = GetStorage();
+  Random random = Random();
   void initState() {
     super.initState();
     CustomDialog(
@@ -48,10 +51,13 @@ class _HomeScreenState extends State<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await Get.find<UserController>().getUserByID(box.read('user_id'));
       int isPremium = Get.find<UserController>().userInfor?.userType ?? 0;
-      int isType = Get.find<UserController>().userInfor?.diseaseType ?? 4;
+      int isType = Get.find<UserController>().userInfor?.diseaseType ?? -1;
       Provider.of<HomeProvider>(context, listen: false)
           .updateDeffaultDisease(isType);
       Provider.of<HomeProvider>(context, listen: false).updateDisease(isType);
+      if(isType <0){
+        Get.offAndToNamed('/survey');
+      }
       print('Premium: ${isPremium}');
       if (isPremium == 1) {
         Provider.of<HomeProvider>(context, listen: false)
@@ -179,8 +185,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   countdownDuration: 15,
                                   countdownAction: () => externalProvider
                                       .openContactAppWithPhoneNumber(
-                                          AppConstants
-                                              .ZALO_SUPPORT_PHONENUMBER),
+                                          AppConstants.getRandomZaloLink()),
                                   enableCountdown: true,
                                   cancelText: 'À thôi, không cần',
                                 ).showAwesomeDialog(context)

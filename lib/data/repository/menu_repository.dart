@@ -40,4 +40,15 @@ class MenuRepository extends GetxService {
       return Response(statusCode: 500, statusText: 'Error fetching data');
     }
   }
+
+  Future<Response> getMenuByID(String id) async {
+    try {
+      String uri = '${AppConstants.GET_MENU_BY_ID}/${id}';
+      return await apiClient.getData(uri);
+    } catch (e) {
+      Get.snackbar('Error', e.toString(),
+          margin: EdgeInsets.all(12), snackPosition: SnackPosition.TOP);
+      return Response(statusCode: 500, statusText: 'Error fetching data');
+    }
+  }
 }

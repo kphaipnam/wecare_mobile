@@ -1,3 +1,4 @@
+import 'package:exe201/controllers/user_controller.dart';
 import 'package:exe201/providers/survey_provider.dart';
 import 'package:exe201/utils/app_layouts.dart';
 import 'package:flutter/cupertino.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
+import '../models/user_model.dart';
 import '../utils/app_styles.dart';
 import '../widgets/others/custom_snackbar.dart';
 
@@ -271,24 +273,48 @@ Widget _secondSurvey(BuildContext context, SurveyProvider surveyProvider) {
           );
         }),
         Spacer(),
-        IconButton(
-          onPressed: () {
-            if (surveyProvider.selectedDisease.isNotEmpty ||
-                surveyProvider.tempWeight is double) {
-              surveyProvider.submitSurvey();
-            } else {
-              showCustomTopSnackbar(
-                  title: 'Lỗi rồi',
-                  content: 'Bạn kiểm tra lại các thông tin vừa nhập nha!');
-            }
-          },
-          autofocus: true,
-          icon: SvgPicture.asset('assets/icons/Group 36248.svg'),
-          iconSize: size.height * 0.06,
-          padding: EdgeInsets.all(size.height * 0.02),
-          color: Styles.text2Color,
-          tooltip: 'Hoàn tất',
-        ),
+        GetBuilder<UserController>(builder: (controller) {
+          return IconButton(
+            onPressed: () {
+              if (surveyProvider.selectedDisease.isNotEmpty ||
+                  surveyProvider.tempWeight is double) {
+                int selectedValue;
+
+                // Check the contents of selectedDisease to determine selectedValue
+                if (surveyProvider.selectedDisease.contains("Gout") &&
+                    surveyProvider.selectedDisease.contains("Tiểu đường")) {
+                  selectedValue = 2; // Both diseases selected
+                } else if (surveyProvider.selectedDisease.contains("Gout")) {
+                  selectedValue = 1; // Only Gout selected
+                } else if (surveyProvider.selectedDisease.contains("Tiểu đường")) {
+                  selectedValue = 0; // Only Tiểu đường selected
+                } else {
+                  selectedValue = -1; // No disease selected
+                }
+
+                // Now you can use selectedValue for your logic, like submitting the survey
+                print("Selected Value: $selectedValue");
+
+                // Example submission logic (you can modify it as needed)
+                if (selectedValue >= 0) {
+                  surveyProvider.submitSurvey();
+                  controller.updateDiseaseType(data: UserModel(diseaseType: selectedValue));
+                }
+
+              } else {
+                showCustomTopSnackbar(
+                    title: 'Lỗi rồi',
+                    content: 'Bạn kiểm tra lại các thông tin vừa nhập nha!');
+              }
+            },
+            autofocus: true,
+            icon: SvgPicture.asset('assets/icons/Group 36248.svg'),
+            iconSize: size.height * 0.06,
+            padding: EdgeInsets.all(size.height * 0.02),
+            color: Styles.text2Color,
+            tooltip: 'Hoàn tất',
+          );
+        }),
         Spacer(),
         SvgPicture.asset('assets/icons/Group 36253.svg'),
         Spacer(),

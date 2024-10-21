@@ -130,6 +130,7 @@ class UserController extends GetxController {
       if (re.statusCode == 200 && re.body['isSuccess'] == true) {
         showCustomTopSnackbar(title: 'Cập nhật thành công', content: 'Đã chuyển người dùng sang ${data.diseaseType}');
         _isLoading = false;
+        Get.offAllNamed('/navigation');
         update();
         return;
       }

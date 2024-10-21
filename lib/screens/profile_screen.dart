@@ -155,9 +155,8 @@ class ProfileScreen extends StatelessWidget {
                       icon: Icons.privacy_tip,
                       label: 'Quyền riêng tư',
                       onTap: () {
-                        showCustomTopSnackbar(
-                            title: AppConstants.UNAVAILABLE_TITLE_NOTI,
-                            content: AppConstants.UNAVAILABLE_DESC_NOTI);
+                        externalProvider.openBrowser(
+                            'https://www.freeprivacypolicy.com/live/550f6ab5-fd28-4f14-a4cb-70798622e2dc');
                       },
                     ),
                     MenuItem(

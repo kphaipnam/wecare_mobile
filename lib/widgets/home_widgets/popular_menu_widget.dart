@@ -34,7 +34,6 @@ class PopularMenuItem extends StatelessWidget {
                         onTap: () {
                           Provider.of<HomeProvider>(context, listen: false)
                               .updateDisease(1);
-
                         },
                         child: Container(
                           decoration: BoxDecoration(
@@ -102,7 +101,7 @@ class PopularMenuItem extends StatelessWidget {
                   return userController.userInfor == null
                       ? Center(
                           child: CircularProgressIndicator(
-                            color: Styles.text3Color,
+                            color: Styles.text2Color,
                           ),
                         )
                       : Flexible(
@@ -110,7 +109,7 @@ class PopularMenuItem extends StatelessWidget {
                           onTap: () async {
                             if (userController.userInfor != null &&
                                 userController.userInfor!.userType == 1) {
-Get.find<MenusController>().getHealthMetricMenu();
+                              Get.find<MenusController>().getHealthMetricMenu();
                             } else {
                               showCustomTopSnackbar(
                                 title: 'Đã hết rồi',
@@ -180,7 +179,9 @@ Get.find<MenusController>().getHealthMetricMenu();
           Expanded(
             child: InkWell(
               onTap: () async {
-                Provider.of<HomeProvider>(context, listen:false).updateDisease( Provider.of<HomeProvider>(context, listen:false).isDefaultDisease);
+                Provider.of<HomeProvider>(context, listen: false).updateDisease(
+                    Provider.of<HomeProvider>(context, listen: false)
+                        .isDefaultDisease);
                 await Get.find<MenusController>().getLastedMenus();
               },
               child: Container(

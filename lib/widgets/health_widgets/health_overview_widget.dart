@@ -1,6 +1,8 @@
 import 'package:animated_size_and_fade/animated_size_and_fade.dart';
 import 'package:exe201/controllers/user_controller.dart';
 import 'package:exe201/models/user_model.dart';
+import 'package:exe201/providers/user_provider.dart';
+import 'package:exe201/utils/app_constants.dart';
 import 'package:exe201/utils/app_layouts.dart';
 import 'package:exe201/widgets/health_widgets/healthy_idex%20_model.dart';
 import 'package:flutter/animation.dart';
@@ -12,6 +14,7 @@ import 'package:get_storage/get_storage.dart';
 
 import '../../controllers/health_metric_controller.dart';
 import '../../utils/app_styles.dart';
+import '../others/custom_snackbar.dart';
 import 'custom_form_dialog.dart';
 import 'health_personalized_widget.dart';
 
@@ -225,14 +228,24 @@ class HealthOverview extends StatelessWidget {
                               Align(
                                   alignment:
                                       Alignment.centerRight, // Lệch sang phải
-                                  child: InkWell(
-                                      onTap: () {
-                                        CustomFormDialog(context);
-                                      },
-                                      child: Image.asset(
-                                        'assets/icons/edit.png',
-                                        width: size.width * 0.1,
-                                      ))),
+                                  child: GetBuilder<UserController>(
+                                      builder: (userController) {
+                                    return InkWell(
+                                        onTap: () {
+                                          userController.userInfor!.userType ==
+                                                  1
+                                              ? CustomFormDialog(context)
+                                              : showCustomTopSnackbar(
+                                                  title: AppConstants
+                                                      .UNAVAILABLE_TITLE_NOTI,
+                                                  content: AppConstants
+                                                      .UNAVAILABLE_DESC_NOTI);
+                                        },
+                                        child: Image.asset(
+                                          'assets/icons/edit.png',
+                                          width: size.width * 0.1,
+                                        ));
+                                  }))
                             ],
                           );
                         },
@@ -249,15 +262,18 @@ class HealthOverview extends StatelessWidget {
   }
 
   Widget healthStatRow(String statName, String statValue) {
-    return AnimatedSizeAndFade( fadeDuration: Duration(milliseconds: 300) ,fadeInCurve: Easing.emphasizedDecelerate , child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(statName, style: Styles.normal),
-          Text(statValue, style: Styles.normal),
-        ],
-      ),)
-    );
+    return AnimatedSizeAndFade(
+        fadeDuration: Duration(milliseconds: 300),
+        fadeInCurve: Easing.emphasizedDecelerate,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(statName, style: Styles.normal),
+              Text(statValue, style: Styles.normal),
+            ],
+          ),
+        ));
   }
 }

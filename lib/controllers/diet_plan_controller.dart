@@ -1,4 +1,5 @@
 import 'package:exe201/data/repository/diet_plan_repository.dart';
+import 'package:exe201/models/menu_diet_plan_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -33,15 +34,13 @@ class DietPlanController extends GetxController {
     print(data.toString());
     Response re = await dietPlanRepo.addDietPlan(data);
     if (re.statusCode == 200) {
-      Get.snackbar('Thành công', 'Đã tạo danh sách yêu thích thành công',
+      ('Thành công', 'Đã tạo danh sách yêu thích thành công',
           snackPosition: SnackPosition.TOP, margin: EdgeInsets.all(12));
       update();
       return;
     }
     print(re.bodyString);
-    Get.snackbar('Danh sách yêu thích',
-        'Danh sách đã tồn tại, cập nhật menu này vào danh sách',
-        snackPosition: SnackPosition.TOP, margin: EdgeInsets.all(12));
+    showCustomTopSnackbar(title: 'Danh sách yêu thích',content: 'Danh sách đã tồn tại, cập nhật menu này vào danh sách');
   }
 
   Future<void> getDietPlan() async {
@@ -95,20 +94,25 @@ class DietPlanController extends GetxController {
     }
   }
 
-  Future<void> updateDietPlan({required Map<String, dynamic> data}) async {
+  Future<void> updateDietPlan({required String menuID, required String dietId}) async {
     _isLoading = true;
     update();
 
+    var data = MenuDietPlanModel(
+      menuId: menuID,
+      dietPlanId: dietId
+    );
     print(data.toString());
-    Response re = await dietPlanRepo.updateMenuToDietPlan(data);
+    Response re = await dietPlanRepo.updateMenuToDietPlan(data.toJson());
     print(re.status);
-    if (re.statusCode == 200) {
+    if (re.statusCode == 200 && re.body['isSuccess'] == true ) {
       showCustomTopSnackbar(
-          title: 'Thành công', content: 'Đã cập nhật hồ sơ thành công ');
+          title: 'Thành công', content: 'Đã cập nhật hồ sơ yêu thích thành công ');
       update();
       return;
     }
-    print(re.body);
+    print(re.status);
+    print(re.bodyString);
     Get.snackbar('Error', re.toString(),
         snackPosition: SnackPosition.TOP, margin: EdgeInsets.all(12));
     _isLoading = false;

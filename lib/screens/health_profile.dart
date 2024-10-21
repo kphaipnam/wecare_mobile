@@ -16,6 +16,7 @@ import '../controllers/menu_controller.dart';
 import '../controllers/user_controller.dart';
 import '../providers/health_provider.dart';
 import '../providers/home_provider.dart';
+import '../utils/app_styles.dart';
 import '../widgets/health_widgets/menu_list_widget.dart';
 
 class HealthProfile extends StatefulWidget {
@@ -29,21 +30,20 @@ class _HealthProfileState extends State<HealthProfile> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-
       Provider.of<HomeProvider>(context, listen: false).updateDisease(6);
       if (Get.find<UserController>().userInfor!.userType == 1) {
         await Get.find<HealthMetricController>().getHealthMetric();
-      } else{
+      } else {
         await Get.find<HealthMetricController>().getHealthMetric();
         if (await Get.find<HealthMetricController>()
-                  .healthMetricList?[0]
-                  .weight ==
-              0 ||
-          Get.find<HealthMetricController>().healthMetricList?[0].weight ==
-              null) {
-        // Get.offAllNamed('/survey');
+                .healthMetricList?[0]
+                .user!
+                .userType ==
+            null) {
+          // Get.offAllNamed('/survey');
+        }
       }
-    }});
+    });
   }
 
   @override
@@ -52,6 +52,7 @@ class _HealthProfileState extends State<HealthProfile> {
     final size = AppLayout.getSize(context);
     final healthProvider = Provider.of<HealthProvider>(context, listen: true);
     return Scaffold(
+        backgroundColor: Styles.bgColor,
         appBar: AppBar(
           centerTitle: true,
           toolbarHeight: usableHeight * 0.08,

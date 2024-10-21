@@ -1,3 +1,5 @@
+import 'package:exe201/models/diet_plan_model.dart';
+
 class UserModel {
   String? username;
   String? password;
@@ -16,7 +18,7 @@ class UserModel {
   DateTime? createdDate;
   String? lastUpdatedBy;
   DateTime? lastUpdatedDate;
-
+  List<DietPlanModel>? dietPlans;
   UserModel({
     this.username,
     this.password,
@@ -35,6 +37,7 @@ class UserModel {
     this.createdDate,
     this.lastUpdatedBy,
     this.lastUpdatedDate,
+    this.dietPlans,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -60,6 +63,11 @@ class UserModel {
       lastUpdatedDate: json['lastUpdatedDate'] != null
           ? DateTime.parse(json['lastUpdatedDate'])
           : null,
+      dietPlans: json['dietPlans'] != null
+          ? (json['dietPlans'] as List)
+              .map((item) => DietPlanModel.fromJson(item))
+              .toList()
+          : [],
     );
   }
 
@@ -84,7 +92,9 @@ class UserModel {
       'diseaseType': diseaseType,
       'id': id,
     };
-  }  Map<String, dynamic> toJsonUpdateDisease() {
+  }
+
+  Map<String, dynamic> toJsonUpdateDisease() {
     return {
       'diseaseType': diseaseType,
     };
@@ -106,6 +116,7 @@ class UserModel {
         'createdDate: ${createdDate?.toIso8601String()}, '
         'lastUpdatedBy: $lastUpdatedBy, '
         'lastUpdatedDate: ${lastUpdatedDate?.toIso8601String()}'
+        'DietPlan: $dietPlans,'
         ')';
   }
 }

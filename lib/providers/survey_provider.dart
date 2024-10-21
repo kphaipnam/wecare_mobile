@@ -43,8 +43,8 @@ class SurveyProvider extends ChangeNotifier {
     if (_selectedDisease.length >= 1) {
       _completedFields++;
       _currentStep++;
-      // print(_selectedDisease);
-      // print(_completedFields);
+      print(_selectedDisease);
+      print(_completedFields);
     }
     notifyListeners();
   }
@@ -53,6 +53,7 @@ class SurveyProvider extends ChangeNotifier {
     _weight = _tempWeight;
     _completedFields = 2;
     _currentStep = 3;
+    print(_selectedDisease);
     notifyListeners();
   }
 }

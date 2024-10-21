@@ -59,7 +59,8 @@ dependencies:
   url_launcher: ^6.3.0
   permission_handler: ^10.2.0
   circular_countdown_timer: ^0.2.3
-  youtube_player_flutter:  ^9.0.4
+  youtube_player_flutter: ^8.0.0
+
 #  smart_popup: ^2.0.0
 dev_dependencies:
   flutter_test:

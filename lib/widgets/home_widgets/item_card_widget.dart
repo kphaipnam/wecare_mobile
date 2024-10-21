@@ -37,12 +37,15 @@ class SuggestedMenuItem extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Expanded(
-                      child: menu.imageUrl != null
-                          ? Image.network(
-                              menu.imageUrl ?? 'null',
-                              fit: BoxFit.cover,
-                            )
-                          : Image.asset('assets/images/card_preview.png'),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12), // Bo tròn ảnh
+                        child: menu.imageUrl != null
+                            ? Image.network(
+                                menu.imageUrl ?? 'null',
+                                fit: BoxFit.cover,
+                              )
+                            : Image.asset('assets/images/card_preview.png'),
+                      ),
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -77,9 +80,7 @@ class SuggestedMenuItem extends StatelessWidget {
                         //   )),
                         IconButton(
                             onPressed: () async {
-                              final dietPlanController = Get.find<DietPlanController>();
-                              await dietPlanController.createDietPlan();
-                              await dietPlanController.getDietPlan();
+
                             },
                             icon: FaIcon(
                               FontAwesomeIcons.heart,

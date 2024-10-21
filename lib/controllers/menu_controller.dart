@@ -53,6 +53,7 @@ class MenusController extends GetxController {
           snackPosition: SnackPosition.TOP, margin: EdgeInsets.all(12));
     }
   }
+
   Future<void> getLastedMenus() async {
     try {
       _isLoading = true;
@@ -66,7 +67,8 @@ class MenusController extends GetxController {
       // // print('Menu fetch: ${re.body}');
       if (re.statusCode == 200 && re.body != null) {
         final List<dynamic> responseData = re.body;
-        _menuList = responseData.map((json) => MenuModel.fromJson(json)).toList();
+        _menuList =
+            responseData.map((json) => MenuModel.fromJson(json)).toList();
         // // print(menuList);
         _isLoading = false;
         update();
@@ -79,6 +81,7 @@ class MenusController extends GetxController {
           snackPosition: SnackPosition.TOP, margin: EdgeInsets.all(12));
     }
   }
+
   Future<void> getHealthMetricMenu() async {
     try {
       _isLoading = true;
@@ -89,13 +92,16 @@ class MenusController extends GetxController {
       _menuList.clear();
 
       // Make the API call
-      Response re = await menuRepo.getHealthMetricMenus(GetStorage().read('user_id'));
+      Response re =
+          await menuRepo.getHealthMetricMenus(GetStorage().read('user_id'));
 
       if (re.statusCode == 200 && re.body != null) {
-        final List<dynamic> responseData = re.body['results']; // Extract 'results' key
+        final List<dynamic> responseData =
+            re.body['results']; // Extract 'results' key
 
         // Map the data to your MenuModel
-        _menuList = responseData.map((json) => MenuModel.fromJson(json)).toList();
+        _menuList =
+            responseData.map((json) => MenuModel.fromJson(json)).toList();
       }
 
       // Set loading to false
@@ -116,4 +122,35 @@ class MenusController extends GetxController {
     }
   }
 
+  Future<MenuModel?> getMenuById(String id) async {
+    try {
+      _isLoading = true;
+      update();
+      Response re = await menuRepo.getMenuByID(id);
+
+      if (re.statusCode == 200 && re.body != null) {
+        final Map<String, dynamic> responseData =
+            re.body['result'];
+        MenuModel menu =
+            MenuModel.fromJson(responseData);
+        print("API Response: ${re.body}");
+
+        return menu;
+      }
+      return null;
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        e.toString(),
+        snackPosition: SnackPosition.TOP,
+        margin: EdgeInsets.all(12),
+      );
+      _isLoading = false;
+      update();
+      return null;
+    } finally {
+      _isLoading = false;
+      update();
+    }
+  }
 }
